@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos DEV-JM</title>
+  <meta name="description" content="Ecossistema pessoal de mini apps web e ferramentas para download — Projetos DEV-JM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23C23C16'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23F3F5F8'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23F3F5F8'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23F3F5F8' opacity='.45'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" aria-label="Projetos DEV-JM — Página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="9" height="9" rx="2.2" fill="currentColor" class="brand-accent" />
+            <rect x="13" y="2" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="2" y="13" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="13" y="13" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" opacity="0.45" />
+          </svg>
+        </span>
+        <span class="brand-name">Projetos DEV-JM</span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar projeto, categoria ou tag..."
+          autocomplete="off"
+          aria-label="Buscar projetos"
+        />
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <a id="repoLink" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" hidden title="Ver repositório no GitHub" aria-label="Repositório no GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+          <span class="btn-label">GitHub</span>
+        </a>
+
+        <button id="themeToggle" class="icon-btn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro">
+      <div class="intro-copy">
+        <h1>Projetos DEV-JM</h1>
+        <p>Mini aplicativos web prontos para usar no navegador e ferramentas locais disponíveis para download direto.</p>
+      </div>
+      <div class="intro-meta" id="catalogMeta" aria-live="polite"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filtros do catálogo">
+      <div class="type-tabs" id="typeTabs" role="tablist" aria-label="Filtrar por tipo">
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-type="all">
+          Todos <span class="tab-count" id="countAll">0</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-type="web">
+          Web Apps <span class="tab-count" id="countWeb">0</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-type="download">
+          Downloads <span class="tab-count" id="countDownload">0</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-type="external">
+          Links <span class="tab-count" id="countExternal">0</span>
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="category-pills" id="categoryPills" aria-label="Filtrar por categoria"></div>
+        <label class="sort-wrap">
+          <span class="sr-only">Ordenar projetos</span>
+          <select id="sortSelect" aria-label="Ordenar projetos">
+            <option value="featured">Destaques</option>
+            <option value="name">Nome (A–Z)</option>
+            <option value="recent">Mais recentes</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="Lista de projetos">
+      <div id="catalogGrid" class="catalog-grid" aria-live="polite">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <h2>Nenhum projeto encontrado</h2>
+        <p id="emptyStateText">Tente outro termo de busca ou remova os filtros aplicados.</p>
+        <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Limpar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Projetos DEV-JM — Publicação automática a partir do repositório local.</p>
+      <p class="footer-updated" id="footerUpdated"></p>
+    </div>
+  </footer>
+
+  <!-- Painel lateral de detalhes -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="projectDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-header">
+      <div class="drawer-badges" id="drawerBadges"></div>
+      <button id="drawerClose" class="icon-btn" type="button" aria-label="Fechar detalhes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawerPreview" class="drawer-preview"></div>
+      <h2 id="drawerTitle" class="drawer-title"></h2>
+      <p id="drawerDesc" class="drawer-desc"></p>
+
+      <dl id="drawerSpecs" class="specs-list"></dl>
+
+      <div id="drawerInstructionsWrap" class="drawer-section" hidden>
+        <h3>Como usar</h3>
+        <ol id="drawerInstructions" class="instructions-list"></ol>
+      </div>
+
+      <div id="drawerTagsWrap" class="drawer-section" hidden>
+        <h3>Tags</h3>
+        <div id="drawerTags" class="tags-row"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <a id="drawerPrimaryBtn" class="btn btn-primary btn-block" href="#"></a>
+      <a id="drawerSourceBtn" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Código</a>
+    </div>
+  </aside>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

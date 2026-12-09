@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resize Image — Projetos DEV-JM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --muted: #e7ecf2;
+      --ink: #0f172a;
+      --sub: #334155;
+      --border: #dce2ea;
+      --accent: #c23c16;
+      --accent-hover: #a53110;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    h1, header strong { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    header strong { font-size: 1rem; }
+    main {
+      width: min(1040px, 100% - 32px);
+      margin: 28px auto 48px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    p.lead { margin: 0 0 18px; color: var(--sub); font-size: 0.9rem; }
+    .dropzone {
+      border: 2px dashed #c2ccd9;
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--muted);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .dropzone.is-over { border-color: var(--accent); background: #fdebe5; }
+    .dropzone strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
+    .dropzone span { font-size: 0.82rem; color: var(--sub); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; color: var(--sub); font-weight: 500; }
+    input[type="number"], select, input[type="range"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      flex-direction: row;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .btn {
+      margin-top: 18px;
+      width: 100%;
+      height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .preview-box {
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 520px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: repeating-conic-gradient(#e7ecf2 0% 25%, #fff 0% 50%) 50% / 16px 16px;
+    }
+    .stats {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--sub);
+    }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../">← Projetos DEV-JM</a>
+    <strong>Resize Image</strong>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Resize Image</h1>
+      <p class="lead">Redimensione e converta imagens sem sair do navegador.</p>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Selecionar imagem">
+        <strong>Clique ou arraste uma imagem</strong>
+        <span>PNG, JPG, WebP ou GIF</span>
+        <input id="fileInput" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="grid-2">
+        <label>
+          Largura (px)
+          <input id="widthInput" type="number" min="1" max="8000" value="1280" disabled />
+        </label>
+        <label>
+          Altura (px)
+          <input id="heightInput" type="number" min="1" max="8000" value="720" disabled />
+        </label>
+      </div>
+
+      <label class="check-row">
+        <input id="lockRatio" type="checkbox" checked />
+        Manter proporção original
+      </label>
+
+      <div class="presets">
+        <button class="preset-btn" type="button" data-w="1920">1920px</button>
+        <button class="preset-btn" type="button" data-w="1280">1280px</button>
+        <button class="preset-btn" type="button" data-w="1080">1080px</button>
+        <button class="preset-btn" type="button" data-w="800">800px</button>
+        <button class="preset-btn" type="button" data-w="512">512px</button>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          Formato
+          <select id="formatSelect" disabled>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPG</option>
+          </select>
+        </label>
+        <label>
+          Qualidade (<span id="qualityVal">90</span>%)
+          <input id="qualityInput" type="range" min="10" max="100" value="90" disabled />
+        </label>
+      </div>
+
+      <button id="downloadBtn" class="btn" type="button" disabled>Baixar imagem redimensionada</button>
+    </section>
+
+    <section class="preview-box">
+      <canvas id="canvas" hidden></canvas>
+      <div id="placeholder" style="color: var(--sub); font-size: 0.92rem;">
+        Selecione uma imagem ao lado para visualizar o resultado em tempo real.
+      </div>
+      <div id="stats" class="stats"></div>
+    </section>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const lockRatio = document.getElementById("lockRatio");
+    const formatSelect = document.getElementById("formatSelect");
+    const qualityInput = document.getElementById("qualityInput");
+    const qualityVal = document.getElementById("qualityVal");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const placeholder = document.getElementById("placeholder");
+    const stats = document.getElementById("stats");
+
+    let img = null;
+    let origName = "imagem";
+    let origRatio = 1;
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      origName = file.name.replace(/\.[^.]+$/, "");
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        img = image;
+        origRatio = image.naturalWidth / image.naturalHeight;
+        widthInput.value = image.naturalWidth;
+        heightInput.value = image.naturalHeight;
+        widthInput.disabled = false;
+        heightInput.disabled = false;
+        formatSelect.disabled = false;
+        qualityInput.disabled = false;
+        downloadBtn.disabled = false;
+        placeholder.hidden = true;
+        canvas.hidden = false;
+        render();
+      };
+      image.src = url;
+    }
+
+    function render() {
+      if (!img) return;
+      const w = Math.max(1, Number(widthInput.value) || img.naturalWidth);
+      const h = Math.max(1, Number(heightInput.value) || img.naturalHeight);
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      if (formatSelect.value === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, w, h);
+      stats.textContent = `Original: ${img.naturalWidth}×${img.naturalHeight}px  →  Saída: ${w}×${h}px`;
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("is-over"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-over"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("is-over");
+      loadFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+
+    widthInput.addEventListener("input", () => {
+      if (img && lockRatio.checked) {
+        heightInput.value = Math.max(1, Math.round((Number(widthInput.value) || 1) / origRatio));
+      }
+      render();
+    });
+
+    heightInput.addEventListener("input", () => {
+      if (img && lockRatio.checked) {
+        widthInput.value = Math.max(1, Math.round((Number(heightInput.value) || 1) * origRatio));
+      }
+      render();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!img) return;
+        const w = Number(btn.dataset.w);
+        widthInput.value = w;
+        if (lockRatio.checked) heightInput.value = Math.max(1, Math.round(w / origRatio));
+        render();
+      });
+    });
+
+    formatSelect.addEventListener("change", render);
+    qualityInput.addEventListener("input", () => {
+      qualityVal.textContent = qualityInput.value;
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!img) return;
+      const mime = formatSelect.value;
+      const ext = mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp";
+      const quality = Number(qualityInput.value) / 100;
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${origName}-${canvas.width}x${canvas.height}.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }, mime, quality);
+    });
+  </script>
+</body>
+</html>

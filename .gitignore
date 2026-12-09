@@ -1,0 +1,24 @@
+# Saída de build gerada automaticamente (publicada pelo GitHub Actions)
+dist/
+
+# Dependências e caches
+node_modules/
+.npm/
+.cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Segredos e variáveis locais
+.env
+.env.*
+!.env.example
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/settings.json
+.impeccable/

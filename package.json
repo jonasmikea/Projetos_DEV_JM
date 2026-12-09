@@ -1,0 +1,17 @@
+{
+  "name": "projetos-dev-jm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ecossistema pessoal Projetos DEV-JM — Site Loja com deploy automático no GitHub Pages.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "new": "node scripts/new-project.mjs",
+    "publish": "node scripts/publish.mjs",
+    "connect": "node scripts/connect-github.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

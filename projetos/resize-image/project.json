@@ -1,0 +1,19 @@
+{
+  "name": "Resize Image",
+  "description": "Redimensione e converta imagens (PNG, JPG e WebP) direto no navegador, sem enviar nada para servidores.",
+  "longDescription": "Ferramenta rápida de redimensionamento e conversão de imagens rodando 100% no navegador via Canvas API. Suporta trava de proporção, presets prontos (Full HD, Instagram, Miniatura) e ajuste de qualidade.",
+  "type": "web",
+  "category": "Imagem",
+  "version": "1.0.0",
+  "tags": ["imagem", "redimensionar", "webp", "canvas"],
+  "icon": "image",
+  "platform": "Navegador",
+  "featured": true,
+  "published": true,
+  "entry": "index.html",
+  "instructions": [
+    "Clique em Abrir App para iniciar no navegador.",
+    "Arraste uma imagem para a área indicada ou clique para selecionar.",
+    "Defina largura, altura, formato e clique em Baixar imagem."
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moldure Image — Projetos DEV-JM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --muted: #e7ecf2;
+      --ink: #0f172a;
+      --sub: #334155;
+      --border: #dce2ea;
+      --accent: #c23c16;
+      --accent-hover: #a53110;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+    h1, header strong { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    main {
+      width: min(1040px, 100% - 32px);
+      margin: 28px auto 48px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    p.lead { margin: 0 0 18px; color: var(--sub); font-size: 0.9rem; }
+    .dropzone {
+      border: 2px dashed #c2ccd9;
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--muted);
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: 0.84rem; color: var(--sub); }
+    .field input[type="range"] { accent-color: var(--accent); }
+    .color-row { display: flex; align-items: center; gap: 8px; }
+    .color-row input[type="color"] { width: 42px; height: 34px; border: 1px solid var(--border); border-radius: 6px; padding: 2px; background: var(--surface); cursor: pointer; }
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+    .swatch { width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.18); cursor: pointer; }
+    .btn {
+      margin-top: 20px;
+      width: 100%;
+      height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .preview-box {
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    canvas { max-width: 100%; max-height: 540px; border-radius: 8px; }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../">← Projetos DEV-JM</a>
+    <strong>Moldure Image</strong>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Moldure Image</h1>
+      <p class="lead">Adicione moldura e sombra limpa às suas imagens.</p>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0">
+        <strong>Selecionar ou arrastar imagem</strong>
+        <input id="fileInput" type="file" accept="image/*" hidden />
+      </div>
+
+      <label class="field">
+        Espessura da moldura (<span id="padVal">48</span>px)
+        <input id="padInput" type="range" min="0" max="160" value="48" />
+      </label>
+
+      <label class="field">
+        Cantos arredondados (<span id="radVal">16</span>px)
+        <input id="radInput" type="range" min="0" max="64" value="16" />
+      </label>
+
+      <label class="field">
+        Sombra (<span id="shadowVal">32</span>px)
+        <input id="shadowInput" type="range" min="0" max="80" value="32" />
+      </label>
+
+      <div class="field">
+        Cor da moldura
+        <div class="color-row">
+          <input id="colorInput" type="color" value="#e7ecf2" />
+          <div class="swatches">
+            <button class="swatch" type="button" style="background:#ffffff" data-color="#ffffff" aria-label="Branco"></button>
+            <button class="swatch" type="button" style="background:#e7ecf2" data-color="#e7ecf2" aria-label="Ardósia claro"></button>
+            <button class="swatch" type="button" style="background:#0f172a" data-color="#0f172a" aria-label="Ardósia escuro"></button>
+            <button class="swatch" type="button" style="background:#d9481e" data-color="#d9481e" aria-label="Laranja"></button>
+            <button class="swatch" type="button" style="background:#1e3a5f" data-color="#1e3a5f" aria-label="Azul escuro"></button>
+          </div>
+        </div>
+      </div>
+
+      <button id="downloadBtn" class="btn" type="button" disabled>Baixar PNG com moldura</button>
+    </section>
+
+    <section class="preview-box">
+      <canvas id="canvas" hidden></canvas>
+      <div id="placeholder" style="color: var(--sub); font-size: 0.92rem;">Escolha uma imagem para começar.</div>
+    </section>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const padInput = document.getElementById("padInput");
+    const radInput = document.getElementById("radInput");
+    const shadowInput = document.getElementById("shadowInput");
+    const colorInput = document.getElementById("colorInput");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const placeholder = document.getElementById("placeholder");
+
+    let img = null;
+    let origName = "imagem";
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      origName = file.name.replace(/\.[^.]+$/, "");
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        img = image;
+        placeholder.hidden = true;
+        canvas.hidden = false;
+        downloadBtn.disabled = false;
+        render();
+      };
+      image.src = url;
+    }
+
+    function roundedRectPath(c, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + radius, y);
+      c.arcTo(x + w, y, x + w, y + h, radius);
+      c.arcTo(x + w, y + h, x, y + h, radius);
+      c.arcTo(x, y + h, x, y, radius);
+      c.arcTo(x, y, x + w, y, radius);
+      c.closePath();
+    }
+
+    function render() {
+      if (!img) return;
+      const pad = Number(padInput.value);
+      const rad = Number(radInput.value);
+      const blur = Number(shadowInput.value);
+      document.getElementById("padVal").textContent = pad;
+      document.getElementById("radVal").textContent = rad;
+      document.getElementById("shadowVal").textContent = blur;
+
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      canvas.width = w + pad * 2;
+      canvas.height = h + pad * 2;
+
+      ctx.fillStyle = colorInput.value;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (blur > 0) {
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.24)";
+        ctx.shadowBlur = blur;
+        ctx.shadowOffsetY = Math.round(blur * 0.35);
+        ctx.fillStyle = "#000";
+        roundedRectPath(ctx, pad, pad, w, h, rad);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.save();
+      roundedRectPath(ctx, pad, pad, w, h, rad);
+      ctx.clip();
+      ctx.drawImage(img, pad, pad, w, h);
+      ctx.restore();
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => e.preventDefault());
+    dropzone.addEventListener("drop", (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+
+    [padInput, radInput, shadowInput, colorInput].forEach((el) => el.addEventListener("input", render));
+    document.querySelectorAll(".swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        colorInput.value = sw.dataset.color;
+        render();
+      });
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!img) return;
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${origName}-moldura.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }, "image/png");
+    });
+  </script>
+</body>
+</html>

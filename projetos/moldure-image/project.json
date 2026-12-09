@@ -1,0 +1,19 @@
+{
+  "name": "Moldure Image",
+  "description": "Aplique molduras limpas, bordas arredondadas e sombra suave em imagens e exporte em PNG.",
+  "longDescription": "Gerador de molduras para screenshots, fotos e capas de projetos. Ajuste espessura da moldura, cor de fundo, arredondamento e sombra diretamente no navegador com exportação instantânea em alta resolução.",
+  "type": "web",
+  "category": "Imagem",
+  "version": "1.0.0",
+  "tags": ["moldura", "borda", "imagem", "png"],
+  "icon": "frame",
+  "platform": "Navegador",
+  "featured": false,
+  "published": true,
+  "entry": "index.html",
+  "instructions": [
+    "Abra o app e escolha uma imagem do seu computador.",
+    "Personalize a espessura, cor de fundo, cantos arredondados e sombra.",
+    "Clique em Baixar PNG com moldura."
+  ]
+}

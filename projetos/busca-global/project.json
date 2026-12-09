@@ -1,0 +1,20 @@
+{
+  "name": "Busca Global",
+  "description": "Ferramenta local para buscar arquivos e termos dentro de pastas rapidamente (modelo pronto para download/.exe).",
+  "longDescription": "Exemplo funcional de projeto do tipo Download no Projetos DEV-JM. Inclui um script Python pronto para rodar no Windows (e você pode substituir o arquivo na pasta download/ pelo seu .exe compilado quando quiser!).",
+  "type": "download",
+  "category": "Produtividade",
+  "version": "1.0.0",
+  "tags": ["busca", "arquivos", "python", "desktop"],
+  "icon": "search",
+  "platform": "Windows / Python",
+  "featured": false,
+  "published": true,
+  "downloadFile": "download/busca-global.py",
+  "downloadUrl": "",
+  "instructions": [
+    "Clique em Baixar para salvar o arquivo busca-global.py no seu computador.",
+    "Execute no terminal: python busca-global.py \"termo\" \"C:\\sua-pasta\"",
+    "Para trocar por um executável .exe, basta colocar o .exe em projetos/busca-global/download/ e atualizar o project.json."
+  ]
+}
