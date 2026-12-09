@@ -1,31 +1,31 @@
 {
   "name": "YSP — You Save Play (Windows)",
-  "description": "Versão para PC do YSP: baixe vídeos até 4K, áudios MP3/M4A/OPUS e playlists inteiras com navegador Chromium e player integrados.",
-  "longDescription": "Aplicativo Windows (Electron + React + TypeScript) do YSP — You Save Play com motor duplo (yt-dlp / youtube-dl + FFmpeg). Inclui download de vídeos até 4K, extração de áudio com capa e metadados, download de playlists inteiras com seleção por faixa, navegador Chromium embutido com botão flutuante de captura, reprodutor integrado com Picture-in-Picture e atalhos de teclado. Disponível em versão Instalador e Portátil.",
+  "description": "Versão para PC do YSP: baixe vídeos até 4K, áudios MP3/M4A/OPUS e playlists inteiras com navegador Chromium, player integrado e atualização automática.",
+  "longDescription": "Aplicativo Windows (Electron + React + TypeScript) do YSP — You Save Play com motor duplo (yt-dlp / youtube-dl + FFmpeg) e sistema de detecção e instalação automática de novas versões. Inclui download de vídeos até 4K, extração de áudio com capa e metadados, download de playlists inteiras com seleção por faixa, navegador Chromium embutido com botão flutuante de captura, reprodutor integrado com Picture-in-Picture e atalhos de teclado. Disponível em versão Instalador e Portátil.",
   "type": "download",
   "category": "Mídia",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tags": ["windows", "exe", "desktop", "video", "audio", "yt-dlp", "player"],
   "icon": "tv",
   "platform": "Windows 10/11 (x64)",
   "featured": true,
   "published": true,
-  "fileName": "YSP-Setup-1.0.0.exe",
+  "fileName": "YSP-Setup-1.1.0.exe",
   "fileSize": "80.1 MB",
-  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.0.0/YSP-Setup-1.0.0.exe",
+  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.1.0/YSP-Setup-1.1.0.exe",
   "extraDownloads": [
     {
       "label": "Versão Portátil (sem precisar instalar)",
-      "fileName": "YSP-Portable-1.0.0.exe",
+      "fileName": "YSP-Portable-1.1.0.exe",
       "fileSize": "79.9 MB",
-      "url": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.0.0/YSP-Portable-1.0.0.exe"
+      "url": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.1.0/YSP-Portable-1.1.0.exe"
     }
   ],
   "siteUrl": "https://jonasmikea.github.io/PROJETO_YSP/",
   "sourceUrl": "https://github.com/jonasmikea/PROJETO_YSP",
   "instructions": [
-    "Clique em Baixar para baixar o instalador Windows (YSP-Setup-1.0.0.exe, 80,1 MB) ou escolha a versão portátil logo acima.",
+    "Clique em Baixar para baixar o instalador Windows (YSP-Setup-1.1.0.exe, 80,1 MB) ou escolha a versão portátil logo acima.",
     "Execute o arquivo baixado (caso o Windows SmartScreen avise, clique em 'Mais informações' → 'Executar assim mesmo').",
-    "O instalador cria atalhos no Menu Iniciar e na Área de Trabalho automaticamente."
+    "O app verifica e instala atualizações futuras automaticamente — você também pode checar em Configurações."
   ]
 }
