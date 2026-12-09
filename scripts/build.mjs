@@ -298,7 +298,10 @@ export function buildAll() {
         fileSizeLabel,
         instructions,
         updatedAt: meta.updatedAt || getLatestMtimeIso(projectDir),
-        sourceUrl: repoUrl ? `${repoUrl}/tree/main/projetos/${slug}` : null,
+        sourceUrl:
+          meta.sourceUrl === null
+            ? null
+            : meta.sourceUrl || (repoUrl ? `${repoUrl}/tree/main/projetos/${slug}` : null),
       });
     }
   }
