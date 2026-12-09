@@ -274,6 +274,16 @@ export function buildAll() {
       const instructions = Array.isArray(meta.instructions)
         ? meta.instructions.map((s) => String(s).trim()).filter(Boolean)
         : [];
+      const extraDownloads = Array.isArray(meta.extraDownloads)
+        ? meta.extraDownloads
+            .filter((item) => item && item.url)
+            .map((item) => ({
+              label: String(item.label || item.fileName || "Download alternativo"),
+              fileName: item.fileName ? String(item.fileName) : null,
+              fileSize: item.fileSize ? String(item.fileSize) : null,
+              url: String(item.url),
+            }))
+        : [];
 
       projects.push({
         slug,
@@ -296,6 +306,7 @@ export function buildAll() {
         fileExt,
         fileSizeBytes,
         fileSizeLabel,
+        extraDownloads,
         instructions,
         updatedAt: meta.updatedAt || getLatestMtimeIso(projectDir),
         sourceUrl:

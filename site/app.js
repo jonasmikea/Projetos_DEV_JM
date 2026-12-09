@@ -32,6 +32,8 @@ const els = {
   drawerTitle: document.getElementById("drawerTitle"),
   drawerDesc: document.getElementById("drawerDesc"),
   drawerSpecs: document.getElementById("drawerSpecs"),
+  drawerExtrasWrap: document.getElementById("drawerExtrasWrap"),
+  drawerExtras: document.getElementById("drawerExtras"),
   drawerInstructionsWrap: document.getElementById("drawerInstructionsWrap"),
   drawerInstructions: document.getElementById("drawerInstructions"),
   drawerTagsWrap: document.getElementById("drawerTagsWrap"),
@@ -284,6 +286,23 @@ function openDrawer(slug) {
   els.drawerSpecs.innerHTML = specItems
     .map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`)
     .join("");
+
+  if (project.extraDownloads && project.extraDownloads.length > 0) {
+    els.drawerExtrasWrap.hidden = false;
+    els.drawerExtras.innerHTML = project.extraDownloads
+      .map(
+        (item) => `
+          <a class="extra-download-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+            <span>${escapeHtml(item.label)}</span>
+            <span class="extra-download-meta">${escapeHtml(item.fileSize || item.fileName || "Baixar")}</span>
+          </a>
+        `
+      )
+      .join("");
+  } else {
+    els.drawerExtrasWrap.hidden = true;
+    els.drawerExtras.innerHTML = "";
+  }
 
   if (project.instructions && project.instructions.length > 0) {
     els.drawerInstructionsWrap.hidden = false;

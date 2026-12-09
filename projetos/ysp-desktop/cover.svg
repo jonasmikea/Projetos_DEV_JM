@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#15151A" />
+  <g opacity="0.08" stroke="#F5F5F7" stroke-width="1">
+    <path d="M0 72H640M0 144H640M0 216H640M0 288H640" />
+    <path d="M128 0V360M256 0V360M384 0V360M512 0V360" />
+  </g>
+  <!-- Desktop monitor frame -->
+  <rect x="164" y="58" width="312" height="202" rx="18" fill="#1D1D25" stroke="#343442" stroke-width="2.5" />
+  <!-- Window controls -->
+  <circle cx="186" cy="78" r="4" fill="#3C3C4A" />
+  <circle cx="200" cy="78" r="4" fill="#3C3C4A" />
+  <circle cx="214" cy="78" r="4" fill="#3C3C4A" />
+  <!-- Stand -->
+  <path d="M292 260H348L358 294H282L292 260Z" fill="#23232E" stroke="#343442" stroke-width="2" />
+  <rect x="256" y="294" width="128" height="8" rx="4" fill="#343442" />
+  <!-- YSP emblem -->
+  <circle cx="320" cy="162" r="52" fill="#FF3B5C" fill-opacity="0.16" />
+  <path d="M304 134L348 159L304 184Z" fill="#FF3B5C" />
+  <rect x="294" y="193" width="52" height="7" rx="3" fill="#F5F5F7" />
+</svg>
