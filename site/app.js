@@ -39,6 +39,7 @@ const els = {
   drawerTagsWrap: document.getElementById("drawerTagsWrap"),
   drawerTags: document.getElementById("drawerTags"),
   drawerPrimaryBtn: document.getElementById("drawerPrimaryBtn"),
+  drawerSiteBtn: document.getElementById("drawerSiteBtn"),
   drawerSourceBtn: document.getElementById("drawerSourceBtn"),
 };
 
@@ -330,6 +331,13 @@ function openDrawer(slug) {
   } else if (project.isExternalAction || project.type === "external") {
     els.drawerPrimaryBtn.setAttribute("target", "_blank");
     els.drawerPrimaryBtn.setAttribute("rel", "noopener noreferrer");
+  }
+
+  if (project.siteUrl) {
+    els.drawerSiteBtn.hidden = false;
+    els.drawerSiteBtn.href = project.siteUrl;
+  } else {
+    els.drawerSiteBtn.hidden = true;
   }
 
   if (project.sourceUrl) {

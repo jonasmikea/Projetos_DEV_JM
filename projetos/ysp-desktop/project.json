@@ -21,7 +21,8 @@
       "url": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.0.0/YSP-Portable-1.0.0.exe"
     }
   ],
-  "sourceUrl": null,
+  "siteUrl": "https://jonasmikea.github.io/PROJETO_YSP/",
+  "sourceUrl": "https://github.com/jonasmikea/PROJETO_YSP",
   "instructions": [
     "Clique em Baixar para baixar o instalador Windows (YSP-Setup-1.0.0.exe, 80,1 MB) ou escolha a versão portátil logo acima.",
     "Execute o arquivo baixado (caso o Windows SmartScreen avise, clique em 'Mais informações' → 'Executar assim mesmo').",

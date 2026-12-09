@@ -13,7 +13,8 @@
   "fileName": "app-debug.apk",
   "fileSize": "182 MB",
   "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-android-v1.0.0/app-debug.apk",
-  "sourceUrl": null,
+  "siteUrl": "https://jonasmikea.github.io/PROJETO_YSP/",
+  "sourceUrl": "https://github.com/jonasmikea/PROJETO_YSP",
   "instructions": [
     "Toque em Baixar para fazer o download do APK (182 MB) no seu celular Android.",
     "Abra o arquivo baixado; se o Android pedir, permita 'Instalar apps desconhecidos' para o navegador ou gerenciador de arquivos.",

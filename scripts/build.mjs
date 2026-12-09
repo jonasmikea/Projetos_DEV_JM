@@ -309,6 +309,7 @@ export function buildAll() {
         extraDownloads,
         instructions,
         updatedAt: meta.updatedAt || getLatestMtimeIso(projectDir),
+        siteUrl: meta.siteUrl || null,
         sourceUrl:
           meta.sourceUrl === null
             ? null
