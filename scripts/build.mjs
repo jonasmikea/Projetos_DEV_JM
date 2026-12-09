@@ -13,6 +13,7 @@ const COVER_CANDIDATES = ["cover.png", "cover.jpg", "cover.jpeg", "cover.webp", 
 const IGNORED_COPY_NAMES = new Set([
   "node_modules",
   ".git",
+  ".impeccable",
   ".DS_Store",
   "Thumbs.db",
   "project.json",

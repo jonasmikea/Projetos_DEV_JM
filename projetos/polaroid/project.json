@@ -1,0 +1,20 @@
+{
+  "name": "Polaroid & 3×4 Studio",
+  "description": "Enquadre fotos em formato Polaroid (9×10 cm) ou 3×4 cm, monte folhas A4 prontas com medidas físicas exatas e imprima ou baixe em PDF.",
+  "longDescription": "Estúdio web para enquadramento e impressão de fotos nos formatos Polaroid (foto 8×8 cm em cartão 9×10 cm) e 3×4 cm. Permite arrastar várias imagens, ajustar o enquadramento, visualizar a montagem automática em folha A4 e imprimir ou baixar mantendo centímetros exatos.",
+  "type": "web",
+  "category": "Imagem",
+  "version": "1.0.0",
+  "tags": ["polaroid", "3x4", "foto", "impressao", "a4", "pdf"],
+  "icon": "frame",
+  "platform": "Navegador",
+  "featured": true,
+  "published": true,
+  "entry": "index.html",
+  "instructions": [
+    "Clique em Abrir App para iniciar o Polaroid & 3×4 Studio no navegador.",
+    "Arraste suas fotos ou clique em Adicionar fotos para enquadrar no formato Polaroid ou 3×4.",
+    "Acesse a aba Folha A4 para conferir a disposição pronta e clique em Imprimir / PDF.",
+    "Na janela de impressão, use Escala 100% e Margens: Nenhuma para manter as medidas exatas."
+  ]
+}

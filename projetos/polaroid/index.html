@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polaroid &amp; 3×4 Studio — Enquadrar e Imprimir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 32" width="24" height="28" fill="none">
+            <rect x="1.25" y="1.25" width="25.5" height="29.5" rx="2" fill="#FFFFFF" stroke="currentColor" stroke-width="2" />
+            <rect x="4.5" y="4.5" width="19" height="19" rx="0.75" fill="#C4452B" opacity="0.18" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Polaroid Studio</h1>
+          <span id="topbar-spec-badge" class="spec-badge" title="Medidas físicas exatas na impressão">
+            Foto 8×8 cm · Cartão 9×10 cm
+          </span>
+        </div>
+      </div>
+
+      <nav class="view-tabs" role="tablist" aria-label="Modo de visualização">
+        <button id="tab-editor" class="tab-btn active" role="tab" aria-selected="true" data-view="editor">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="14" height="14" rx="1.5" />
+            <path d="M3 13l4-4 3 3 3-3 4 4" />
+            <circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Enquadrar</span>
+          <span id="photo-count-pill" class="count-pill" hidden>0</span>
+        </button>
+        <button id="tab-preview" class="tab-btn" role="tab" aria-selected="false" data-view="preview">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="12" height="16" rx="1.5" />
+            <line x1="7" y1="6.5" x2="13" y2="6.5" />
+            <line x1="7" y1="10" x2="13" y2="10" />
+            <line x1="7" y1="13.5" x2="10.5" y2="13.5" />
+          </svg>
+          <span>Folha A4</span>
+          <span id="sheet-count-pill" class="count-pill" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-add-photos" class="btn btn-secondary" type="button">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="10" y1="4" x2="10" y2="16" />
+            <line x1="4" y1="10" x2="16" y2="10" />
+          </svg>
+          <span>Adicionar fotos</span>
+        </button>
+        <button id="btn-print-top" class="btn btn-primary" type="button" disabled>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 7V3h10v4" />
+            <rect x="3" y="7" width="14" height="7" rx="1.5" />
+            <path d="M5 12h10v5H5z" fill="var(--accent-primary)" />
+          </svg>
+          <span>Imprimir / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden File Input -->
+    <input id="file-input" type="file" accept="image/*" multiple hidden />
+
+    <!-- Main Body -->
+    <div class="workspace">
+      <!-- Main Canvas Area -->
+      <main class="stage" id="dropzone">
+        <!-- Drag overlay -->
+        <div id="drag-overlay" class="drag-overlay" aria-hidden="true">
+          <div class="drag-overlay-box">
+            <svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 24V8" />
+              <path d="M11 14l7-7 7 7" />
+              <path d="M6 26v2a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <p>Solte as fotos aqui para enquadrar</p>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <section id="empty-state" class="empty-state">
+          <div class="empty-content">
+            <!-- Polaroid Blueprint -->
+            <div id="bp-polaroid" class="blueprint-polaroid" aria-hidden="true">
+              <div class="bp-dim-top">9,0 cm</div>
+              <div class="bp-dim-left">10,0 cm</div>
+              <div class="bp-card">
+                <div class="bp-photo">
+                  <svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="7" width="30" height="26" rx="2" />
+                    <path d="M5 27l9-9 7 7 5-5 9 9" />
+                    <circle cx="14.5" cy="15.5" r="2.25" />
+                  </svg>
+                  <span class="bp-photo-label">8 × 8 cm</span>
+                </div>
+                <div class="bp-margin-bottom">1,5 cm</div>
+              </div>
+            </div>
+
+            <!-- 3x4 Blueprint -->
+            <div id="bp-3x4" class="blueprint-polaroid" aria-hidden="true" hidden>
+              <div class="bp-dim-top">3,0 cm</div>
+              <div class="bp-dim-left">4,0 cm</div>
+              <div class="bp-card bp-card-3x4">
+                <div class="bp-photo bp-photo-3x4">
+                  <svg viewBox="0 0 40 48" width="38" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="20" cy="16" r="7" />
+                    <path d="M7 42c1.5-8 6.5-12 13-12s11.5 4 13 12" />
+                  </svg>
+                  <span class="bp-photo-label">3 × 4 cm</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="empty-copy">
+              <div class="empty-mode-switcher" role="group" aria-label="Escolher formato inicial">
+                <button type="button" class="mode-chip active" data-mode-pick="polaroid">
+                  Polaroid (9×10 cm)
+                </button>
+                <button type="button" class="mode-chip" data-mode-pick="3x4">
+                  Foto 3×4 (sem borda)
+                </button>
+              </div>
+
+              <h2 id="empty-heading">Coloque suas fotos e prepare para imprimir</h2>
+              <p id="empty-description">
+                Cada foto é enquadrada automaticamente no quadrado de <strong>8 × 8 cm</strong> dentro da moldura Polaroid de <strong>9 × 10 cm</strong>. Depois, arraste ou dê zoom em cada uma e imprima direto na folha A4.
+              </p>
+
+              <div class="empty-actions">
+                <button id="btn-choose-files" class="btn btn-primary btn-lg" type="button">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13V4" />
+                    <path d="M6 8l4-4 4 4" />
+                    <path d="M3 14v1.5A1.5 1.5 0 0 0 4.5 17h11a1.5 1.5 0 0 0 1.5-1.5V14" />
+                  </svg>
+                  <span>Escolher fotos do computador</span>
+                </button>
+                <span class="drop-hint">ou arraste e solte várias fotos aqui (JPG, PNG, WebP)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Editor View: Photo Grid -->
+        <section id="editor-view" class="editor-view" hidden>
+          <div class="stage-bar">
+            <div class="stage-bar-info">
+              <span id="editor-summary" class="stage-summary">0 fotos</span>
+              <span class="stage-tip">Arraste sobre a foto para reposicionar · Duplo clique para centralizar</span>
+            </div>
+            <div class="stage-bar-actions">
+              <div id="quick-copies-bar" class="quick-copies-bar" hidden>
+                <span class="quick-copies-label">Cópias por foto:</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-set-all-copies="1">1×</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-set-all-copies="4">4×</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-set-all-copies="6">6×</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-set-all-copies="8">8×</button>
+              </div>
+              <button id="btn-clear-all" class="btn btn-ghost btn-sm" type="button">
+                Limpar tudo
+              </button>
+            </div>
+          </div>
+          <div id="polaroid-grid" class="polaroid-grid"></div>
+        </section>
+
+        <!-- A4 Preview View -->
+        <section id="preview-view" class="preview-view" hidden>
+          <div class="stage-bar">
+            <div class="stage-bar-info">
+              <span id="preview-summary" class="stage-summary">Prévia A4</span>
+              <span id="preview-margin-info" class="stage-tip"></span>
+            </div>
+            <div class="stage-bar-actions">
+              <button id="btn-back-editor" class="btn btn-ghost btn-sm" type="button">
+                Voltar ao enquadramento
+              </button>
+            </div>
+          </div>
+          <div id="a4-sheets-container" class="a4-sheets-container"></div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Print & Style Controls -->
+      <aside class="inspector" aria-label="Configurações de impressão e formato">
+        <div class="inspector-scroll">
+          <!-- Format Switcher -->
+          <div class="control-group">
+            <h3 class="control-title">Formato da foto</h3>
+            <div class="pill-group pill-group-2" role="radiogroup" aria-label="Escolher entre Polaroid e 3x4">
+              <label class="pill-option">
+                <input type="radio" name="photo-mode" value="polaroid" checked />
+                <span>Polaroid 9×10</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="photo-mode" value="3x4" />
+                <span>Foto 3×4</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Sheet Layout: Polaroid -->
+          <div id="layout-group-polaroid" class="control-group">
+            <h3 class="control-title">Distribuição na folha A4</h3>
+            <div class="segmented-cards" role="radiogroup" aria-label="Polaroids por folha A4">
+              <label class="seg-card">
+                <input type="radio" name="per-page" value="4" checked />
+                <span class="seg-card-body">
+                  <span class="seg-mini-grid grid-4" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="seg-card-text">
+                    <strong>4 por folha</strong>
+                    <small>Em pé (2×2) · Margem folgada</small>
+                  </span>
+                </span>
+              </label>
+              <label class="seg-card">
+                <input type="radio" name="per-page" value="6" />
+                <span class="seg-card-body">
+                  <span class="seg-mini-grid grid-6" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="seg-card-text">
+                    <strong>6 por folha</strong>
+                    <small>Giradas 90° (2×3) · Econômico</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Sheet Layout: 3x4 -->
+          <div id="layout-group-3x4" class="control-group" hidden>
+            <h3 class="control-title">Distribuição na folha A4</h3>
+            <div class="segmented-cards" role="radiogroup" aria-label="Fotos 3x4 por folha A4">
+              <label class="seg-card">
+                <input type="radio" name="per-page-3x4" value="36" checked />
+                <span class="seg-card-body">
+                  <span class="seg-mini-grid grid-3x4-6" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="seg-card-text">
+                    <strong>Até 36 por folha</strong>
+                    <small>Grade 6×6 · Máximo aproveitamento</small>
+                  </span>
+                </span>
+              </label>
+              <label class="seg-card">
+                <input type="radio" name="per-page-3x4" value="30" />
+                <span class="seg-card-body">
+                  <span class="seg-mini-grid grid-3x4-5" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="seg-card-text">
+                    <strong>Até 30 por folha</strong>
+                    <small>Grade 5×6 · Margem lateral ampla</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Cut Marks -->
+          <div class="control-group">
+            <h3 class="control-title">Guias de recorte</h3>
+            <div class="pill-group" role="radiogroup" aria-label="Estilo de guias de recorte">
+              <label class="pill-option">
+                <input type="radio" name="cut-guide" value="dashed" checked />
+                <span>Tracejada</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="cut-guide" value="corners" />
+                <span>Cantos</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="cut-guide" value="none" />
+                <span>Nenhuma</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Spacing -->
+          <div class="control-group">
+            <div class="control-row-between">
+              <h3 class="control-title">Espaço entre fotos</h3>
+              <span id="gap-value-label" class="mono-value">4 mm</span>
+            </div>
+            <div class="pill-group" role="radiogroup" aria-label="Espaçamento entre fotos na folha">
+              <label class="pill-option">
+                <input type="radio" name="sheet-gap" value="0" />
+                <span>0 mm</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="sheet-gap" value="2" />
+                <span>2 mm</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="sheet-gap" value="4" checked />
+                <span>4 mm</span>
+              </label>
+            </div>
+            <p id="gap-note" class="control-hint"></p>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Polaroid-only Controls -->
+          <div id="polaroid-only-controls" class="polaroid-only-controls">
+            <div class="control-group">
+              <h3 class="control-title">Cor da moldura</h3>
+              <div class="swatch-row" role="radiogroup" aria-label="Cor da borda Polaroid">
+                <label class="swatch-option" title="Branco puro">
+                  <input type="radio" name="frame-color" value="#FFFFFF" checked />
+                  <span class="swatch-chip" style="--swatch:#FFFFFF"></span>
+                  <span class="swatch-name">Branco</span>
+                </label>
+                <label class="swatch-option" title="Papel creme suave">
+                  <input type="radio" name="frame-color" value="#F7F4EC" />
+                  <span class="swatch-chip" style="--swatch:#F7F4EC"></span>
+                  <span class="swatch-name">Creme</span>
+                </label>
+                <label class="swatch-option" title="Preto fosco">
+                  <input type="radio" name="frame-color" value="#1A1918" />
+                  <span class="swatch-chip" style="--swatch:#1A1918"></span>
+                  <span class="swatch-name">Preto</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="toggle-row">
+                <span class="toggle-text">
+                  <strong>Legenda na borda inferior</strong>
+                  <small>Escreva uma data ou frase curta embaixo</small>
+                </span>
+                <input id="toggle-captions" type="checkbox" class="toggle-input" />
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="control-title">Tom da foto</h3>
+            <div class="pill-group" role="radiogroup" aria-label="Filtro de cor das fotos">
+              <label class="pill-option">
+                <input type="radio" name="photo-filter" value="none" checked />
+                <span>Original</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="photo-filter" value="warm" />
+                <span>Analógico</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="photo-filter" value="bw" />
+                <span>P&amp;B</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Physical Spec Summary -->
+          <div id="spec-table" class="spec-table" aria-label="Especificações de impressão">
+            <div class="spec-row">
+              <span id="spec-label-1">Área da foto</span>
+              <strong id="spec-val-1" class="mono-value">8,0 × 8,0 cm</strong>
+            </div>
+            <div class="spec-row">
+              <span id="spec-label-2">Moldura total</span>
+              <strong id="spec-val-2" class="mono-value">9,0 × 10,0 cm</strong>
+            </div>
+            <div class="spec-row">
+              <span id="spec-label-3">Margens (T/L/B)</span>
+              <strong id="spec-val-3" class="mono-value">0,5 / 0,5 / 1,5 cm</strong>
+            </div>
+            <div class="spec-row">
+              <span>Qualidade</span>
+              <strong class="mono-value">300 DPI</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Export Footer -->
+        <div class="inspector-footer">
+          <button id="btn-print" class="btn btn-primary btn-block" type="button" disabled>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7V3h10v4" />
+              <rect x="3" y="7" width="14" height="7" rx="1.5" />
+              <path d="M5 12h10v5H5z" fill="var(--accent-primary)" />
+            </svg>
+            <span>Imprimir / Salvar PDF (A4)</span>
+          </button>
+          <div class="export-secondary-row">
+            <button id="btn-download-sheets" class="btn btn-secondary btn-sm" type="button" disabled>
+              Baixar folha A4
+            </button>
+            <button id="btn-download-all" class="btn btn-secondary btn-sm" type="button" disabled>
+              Baixar 9×10 cm
+            </button>
+          </div>
+          <p class="print-tip">
+            Na impressão, use <strong>Escala 100%</strong> e <strong>Margens: Nenhuma</strong> para manter os centímetros exatos.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Dedicated Print Root (rendered only on print) -->
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
