@@ -22,3 +22,7 @@ desktop.ini
 *.log
 .vscode/settings.json
 .impeccable/
+
+# Pastas locais mantidas fora do Git (binários grandes / projetos com repo próprio)
+ysp-2.0/
+projetos/ysp-2.0/

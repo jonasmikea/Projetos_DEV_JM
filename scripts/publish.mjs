@@ -12,17 +12,27 @@ const PROJECTS_DIR = path.join(ROOT_DIR, "projetos");
 const WARN_MB = 50;
 const MAX_MB = 95;
 
+function isGitIgnored(relPath) {
+  const res = spawnSync("git", ["check-ignore", "-q", relPath], {
+    cwd: ROOT_DIR,
+    stdio: "ignore",
+  });
+  return res.status === 0;
+}
+
 function scanLargeFiles(dir, results = []) {
   if (!fs.existsSync(dir)) return results;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === "node_modules" || entry.name === ".git") continue;
     const full = path.join(dir, entry.name);
+    const rel = path.relative(ROOT_DIR, full);
     if (entry.isDirectory()) {
+      if (isGitIgnored(rel)) continue;
       scanLargeFiles(full, results);
     } else if (entry.isFile()) {
       const sizeMb = fs.statSync(full).size / (1024 * 1024);
-      if (sizeMb >= WARN_MB) {
-        results.push({ rel: path.relative(ROOT_DIR, full), sizeMb });
+      if (sizeMb >= WARN_MB && !isGitIgnored(rel)) {
+        results.push({ rel, sizeMb });
       }
     }
   }
