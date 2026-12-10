@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Downloads &amp; SAC | Projetos DEV-JM</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23C23C16'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23F3F5F8'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23F3F5F8'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23F3F5F8' opacity='.45'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .login-wrap {
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .login-wrap h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+    }
+    .login-wrap p {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    [data-theme="dark"] .error-msg {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+    .admin-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-top h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+    }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .metric-cell {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .split-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .split-pc {
+      background: var(--download-ink);
+    }
+    .split-android {
+      background: var(--web-ink);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td.num,
+    th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ticket-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .ticket-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ticket-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ticket-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+    }
+    .ticket-msg {
+      margin: 0 0 12px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .ticket-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ticket-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .ticket-controls select,
+    .ticket-controls input {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+    }
+    .ticket-controls input {
+      flex: 1;
+      min-width: 180px;
+    }
+    .badge-bug {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    [data-theme="dark"] .badge-bug {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+    @media (max-width: 760px) {
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="9" height="9" rx="2.2" fill="currentColor" class="brand-accent" />
+            <rect x="13" y="2" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="2" y="13" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="13" y="13" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" opacity="0.45" />
+          </svg>
+        </span>
+        <span class="brand-name">Admin · Projetos DEV-JM</span>
+      </a>
+
+      <div class="topbar-actions" style="margin-left:auto;">
+        <a class="icon-btn" href="./sac.html">Formulário SAC</a>
+        <a class="icon-btn" href="./">Loja</a>
+        <button id="logoutBtn" class="icon-btn" type="button" hidden>Sair</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Alternar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Login View -->
+    <section id="loginView" class="login-wrap">
+      <h1>Acesso Administrativo</h1>
+      <p>Entre com sua conta Supabase de administrador para visualizar chamados do SAC e o controle de downloads.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="emailInput">E-mail</label>
+          <input id="emailInput" type="email" required autocomplete="username" value="jonamikeafilho00@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="passwordInput">Senha</label>
+          <input id="passwordInput" type="password" required autocomplete="current-password" placeholder="Sua senha cadastrada no Supabase Auth" />
+        </div>
+        <button id="loginBtn" class="btn btn-primary" type="submit" style="width:100%;">Entrar no Painel</button>
+        <div id="loginError" class="error-msg" hidden></div>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" hidden>
+      <!-- Downloads Control Section -->
+      <section class="admin-section">
+        <div class="section-top">
+          <div>
+            <h2>Controle de Downloads (PC + Android)</h2>
+            <p id="dlSyncMeta" style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Consultando GitHub Releases...</p>
+          </div>
+          <button id="refreshDownloadsBtn" class="btn btn-secondary" type="button">Atualizar números</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-label">Total de Downloads</div>
+            <div class="metric-val" id="mTotal">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Windows Instalador</div>
+            <div class="metric-val" id="mWinSetup">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Windows Portátil</div>
+            <div class="metric-val" id="mWinPortable">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Android (APK)</div>
+            <div class="metric-val" id="mAndroid">—</div>
+          </div>
+        </div>
+
+        <div class="split-bar" title="Proporção PC vs Android">
+          <div id="splitPc" class="split-pc" style="width:50%"></div>
+          <div id="splitAndroid" class="split-android" style="width:50%"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Release / Versão</th>
+                <th>Arquivo</th>
+                <th>Plataforma</th>
+                <th>Publicado em</th>
+                <th class="num">Downloads</th>
+              </tr>
+            </thead>
+            <tbody id="releasesTbody">
+              <tr><td colspan="5" style="color:var(--ink-muted);">Carregando releases...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SAC Tickets Section -->
+      <section class="admin-section">
+        <div class="section-top">
+          <div>
+            <h2>Chamados do SAC (Bugs &amp; Recomendações)</h2>
+            <p id="sacMeta" style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Carregando chamados...</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="statusFilter" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:0.86rem;">
+              <option value="all">Todos os status</option>
+              <option value="novo">Novos</option>
+              <option value="em_analise">Em análise</option>
+              <option value="resolvido">Resolvidos</option>
+              <option value="arquivado">Arquivados</option>
+            </select>
+            <select id="kindFilter" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:0.86rem;">
+              <option value="all">Todos os tipos</option>
+              <option value="bug">Bug / Erro</option>
+              <option value="sugestao">Sugestão</option>
+              <option value="duvida">Dúvida</option>
+              <option value="elogio">Elogio</option>
+            </select>
+            <button id="refreshTicketsBtn" class="btn btn-secondary" type="button">Atualizar SAC</button>
+          </div>
+        </div>
+
+        <div id="ticketList" class="ticket-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://djwjcqxacljopphowbfk.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_mSvpSyjMSJF6qYm6iEWM1A_oNTC-exP";
+    const GITHUB_RELEASES_API = "https://api.github.com/repos/jonasmikea/Projetos_DEV_JM/releases?per_page=50";
+
+    // Theme sync
+    const savedTheme = localStorage.getItem("devjm-theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("devjm-theme", next);
+    });
+
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginError = document.getElementById("loginError");
+    const statusFilter = document.getElementById("statusFilter");
+    const kindFilter = document.getElementById("kindFilter");
+    const ticketList = document.getElementById("ticketList");
+    const sacMeta = document.getElementById("sacMeta");
+
+    let accessToken = sessionStorage.getItem("devjm_admin_token") || null;
+    let allTickets = [];
+
+    function esc(s) {
+      return String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      try {
+        return new Intl.DateTimeFormat("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        }).format(new Date(iso));
+      } catch {
+        return iso;
+      }
+    }
+
+    function showDashboard() {
+      loginView.hidden = true;
+      dashboardView.hidden = false;
+      logoutBtn.hidden = false;
+      loadDownloads();
+      loadTickets();
+    }
+
+    function showLogin(msg) {
+      accessToken = null;
+      sessionStorage.removeItem("devjm_admin_token");
+      loginView.hidden = false;
+      dashboardView.hidden = true;
+      logoutBtn.hidden = true;
+      if (msg) {
+        loginError.textContent = msg;
+        loginError.hidden = false;
+      }
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.hidden = true;
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Entrando...";
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: document.getElementById("emailInput").value.trim(),
+            password: document.getElementById("passwordInput").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) {
+          throw new Error(data.error_description || data.msg || "E-mail ou senha inválidos.");
+        }
+        accessToken = data.access_token;
+        sessionStorage.setItem("devjm_admin_token", accessToken);
+        showDashboard();
+      } catch (err) {
+        loginError.textContent = err.message;
+        loginError.hidden = false;
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Entrar no Painel";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => showLogin());
+
+    async function loadDownloads() {
+      const meta = document.getElementById("dlSyncMeta");
+      const tbody = document.getElementById("releasesTbody");
+      meta.textContent = "Consultando GitHub Releases...";
+      try {
+        const res = await fetch(GITHUB_RELEASES_API, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
+        const releases = await res.json();
+
+        let total = 0;
+        let winSetup = 0;
+        let winPortable = 0;
+        let android = 0;
+        const rows = [];
+
+        for (const rel of releases) {
+          for (const asset of rel.assets || []) {
+            const count = Number(asset.download_count || 0);
+            const name = asset.name || "";
+            const lower = name.toLowerCase();
+            let plat = "Outro";
+            if (lower.endsWith(".apk")) {
+              android += count;
+              plat = "Android";
+            } else if (lower.endsWith(".exe") && lower.includes("portable")) {
+              winPortable += count;
+              plat = "Windows (Portátil)";
+            } else if (lower.endsWith(".exe")) {
+              winSetup += count;
+              plat = "Windows (Instalador)";
+            }
+            total += count;
+            rows.push({
+              tag: rel.tag_name,
+              name,
+              plat,
+              publishedAt: rel.published_at,
+              count,
+            });
+          }
+        }
+
+        const pcTotal = winSetup + winPortable;
+        const pcPct = total > 0 ? Math.round((pcTotal / total) * 100) : 50;
+        document.getElementById("mTotal").textContent = total.toLocaleString("pt-BR");
+        document.getElementById("mWinSetup").textContent = winSetup.toLocaleString("pt-BR");
+        document.getElementById("mWinPortable").textContent = winPortable.toLocaleString("pt-BR");
+        document.getElementById("mAndroid").textContent = android.toLocaleString("pt-BR");
+        document.getElementById("splitPc").style.width = `${pcPct}%`;
+        document.getElementById("splitAndroid").style.width = `${100 - pcPct}%`;
+        meta.textContent = `Atualizado em ${fmtDate(new Date().toISOString())} · PC ${pcPct}% (${pcTotal}) / Android ${100 - pcPct}% (${android})`;
+
+        tbody.innerHTML =
+          rows.length === 0
+            ? `<tr><td colspan="5" style="color:var(--ink-muted);">Nenhum arquivo publicado nas Releases ainda.</td></tr>`
+            : rows
+                .map(
+                  (r) => `
+                  <tr>
+                    <td><code>${esc(r.tag)}</code></td>
+                    <td>${esc(r.name)}</td>
+                    <td>${esc(r.plat)}</td>
+                    <td>${esc(fmtDate(r.publishedAt))}</td>
+                    <td class="num"><strong>${r.count.toLocaleString("pt-BR")}</strong></td>
+                  </tr>`
+                )
+                .join("");
+      } catch (err) {
+        meta.textContent = `Erro ao consultar GitHub Releases: ${err.message}`;
+      }
+    }
+
+    async function loadTickets() {
+      sacMeta.textContent = "Carregando chamados...";
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/sac_tickets?select=*&order=created_at.desc`, {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (res.status === 401 || res.status === 403) {
+          showLogin("Sessão expirada ou conta sem permissão de administrador.");
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allTickets = await res.json();
+        renderTickets();
+      } catch (err) {
+        sacMeta.textContent = `Erro ao carregar SAC: ${err.message}`;
+      }
+    }
+
+    function renderTickets() {
+      const st = statusFilter.value;
+      const kd = kindFilter.value;
+      const filtered = allTickets.filter((t) => {
+        if (st !== "all" && t.status !== st) return false;
+        if (kd !== "all" && t.kind !== kd) return false;
+        return true;
+      });
+      const openCount = allTickets.filter((t) => t.status === "novo" || t.status === "em_analise").length;
+      sacMeta.textContent = `${allTickets.length} total · ${openCount} em aberto · exibindo ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        ticketList.innerHTML = `<p style="color:var(--ink-muted);margin:8px 0;">Nenhum chamado encontrado neste filtro.</p>`;
+        return;
+      }
+
+      const kindLabels = { bug: "Bug / Erro", sugestao: "Sugestão", duvida: "Dúvida", elogio: "Elogio" };
+      const kindClasses = { bug: "badge-bug", sugestao: "badge-download", duvida: "badge-external", elogio: "badge-web" };
+
+      ticketList.innerHTML = filtered
+        .map(
+          (t) => `
+          <article class="ticket-card" data-id="${esc(t.id)}">
+            <div class="ticket-head">
+              <div class="ticket-badges">
+                <span class="badge ${kindClasses[t.kind] || "badge-download"}">${esc(kindLabels[t.kind] || t.kind)}</span>
+                <span class="badge" style="background:var(--surface-muted);color:var(--ink);">${esc(t.project_slug)}</span>
+                <span class="badge" style="background:var(--surface-muted);color:var(--ink-secondary);">${esc(t.platform)}${t.app_version ? ` · v${esc(t.app_version)}` : ""}</span>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);">${esc(fmtDate(t.created_at))}</span>
+            </div>
+            <h3 class="ticket-title">${esc(t.title)}</h3>
+            <p class="ticket-msg">${esc(t.message)}</p>
+            <div class="ticket-meta">
+              <span>Contato: ${esc(t.contact || "Não informado")}</span>
+              <span>Status: <strong>${esc(t.status)}</strong></span>
+            </div>
+            <div class="ticket-controls">
+              <select data-role="status">
+                <option value="novo" ${t.status === "novo" ? "selected" : ""}>Novo</option>
+                <option value="em_analise" ${t.status === "em_analise" ? "selected" : ""}>Em análise</option>
+                <option value="resolvido" ${t.status === "resolvido" ? "selected" : ""}>Resolvido</option>
+                <option value="arquivado" ${t.status === "arquivado" ? "selected" : ""}>Arquivado</option>
+              </select>
+              <input data-role="note" type="text" placeholder="Nota interna opcional..." value="${esc(t.admin_note || "")}" />
+              <button class="btn btn-primary" type="button" data-action="save" style="flex:0;height:36px;">Salvar</button>
+              <button class="btn btn-secondary" type="button" data-action="delete" style="height:36px;">Excluir</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    ticketList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const card = btn.closest(".ticket-card");
+      const id = card.dataset.id;
+
+      if (btn.dataset.action === "save") {
+        const status = card.querySelector('[data-role="status"]').value;
+        const admin_note = card.querySelector('[data-role="note"]').value.trim() || null;
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/sac_tickets?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({ status, admin_note }),
+        });
+        btn.disabled = false;
+        btn.textContent = "Salvar";
+        if (res.ok) await loadTickets();
+      } else if (btn.dataset.action === "delete") {
+        if (!confirm("Excluir este chamado permanentemente?")) return;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/sac_tickets?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (res.ok) await loadTickets();
+      }
+    });
+
+    statusFilter.addEventListener("change", renderTickets);
+    kindFilter.addEventListener("change", renderTickets);
+    document.getElementById("refreshDownloadsBtn").addEventListener("click", loadDownloads);
+    document.getElementById("refreshTicketsBtn").addEventListener("click", loadTickets);
+
+    if (accessToken) showDashboard();
+  </script>
+</body>
+</html>

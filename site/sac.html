@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAC — Sugestões e Relato de Bugs | Projetos DEV-JM</title>
+  <meta name="description" content="Envie recomendações, sugestões de novos recursos ou relate bugs e erros nos apps do ecossistema Projetos DEV-JM (YSP Windows, YSP Android e web apps)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23C23C16'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23F3F5F8'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23F3F5F8'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23F3F5F8' opacity='.45'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .sac-layout {
+      max-width: 760px;
+      margin-inline: auto;
+    }
+    .sac-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sac-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.92rem;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .field textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .kind-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .kind-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .kind-option:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .kind-option.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .prefill-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .form-status.is-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    [data-theme="dark"] .form-status.is-error {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .success-box {
+      text-align: center;
+      padding: 36px 20px;
+    }
+    .success-box h2 {
+      margin: 12px 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+    .success-box p {
+      margin: 0 auto 22px;
+      max-width: 48ch;
+      color: var(--ink-secondary);
+    }
+    .success-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .sac-grid,
+      .kind-group {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sac-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" aria-label="Projetos DEV-JM — Página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="9" height="9" rx="2.2" fill="currentColor" class="brand-accent" />
+            <rect x="13" y="2" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="2" y="13" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="13" y="13" width="9" height="9" rx="2.2" stroke="currentColor" stroke-width="1.8" opacity="0.45" />
+          </svg>
+        </span>
+        <span class="brand-name">Projetos DEV-JM</span>
+      </a>
+
+      <div class="topbar-actions" style="margin-left:auto;">
+        <a class="icon-btn" href="./">← Voltar à Loja</a>
+        <button id="themeToggle" class="icon-btn" type="button" title="Alternar tema" aria-label="Alternar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="sac-layout">
+      <section class="intro" style="margin-bottom:22px;">
+        <div class="intro-copy">
+          <h1>SAC — Sugestões &amp; Bugs</h1>
+          <p>Encontrou um erro ou tem uma ideia para melhorar o YSP ou outro mini projeto? Envie diretamente por aqui, sem precisar criar conta.</p>
+        </div>
+      </section>
+
+      <section class="sac-card">
+        <div id="prefillBanner" class="prefill-banner" hidden>
+          <span id="prefillText"></span>
+          <span>Detectado automaticamente</span>
+        </div>
+
+        <form id="sacForm" novalidate>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Tipo de mensagem</label>
+          </div>
+          <div class="kind-group" id="kindGroup" role="radiogroup" aria-label="Tipo de mensagem">
+            <button class="kind-option is-active" type="button" data-kind="bug" aria-pressed="true">Bug / Erro</button>
+            <button class="kind-option" type="button" data-kind="sugestao" aria-pressed="false">Sugestão</button>
+            <button class="kind-option" type="button" data-kind="duvida" aria-pressed="false">Dúvida</button>
+            <button class="kind-option" type="button" data-kind="elogio" aria-pressed="false">Elogio</button>
+          </div>
+
+          <div class="sac-grid">
+            <div class="field">
+              <label for="projectSlug">Projeto</label>
+              <select id="projectSlug" name="project_slug">
+                <option value="ysp-desktop">YSP — Windows (PC)</option>
+                <option value="ysp-android">YSP — Android (APK)</option>
+                <option value="polaroid">Polaroid &amp; 3×4 Studio</option>
+                <option value="resize-image">Resize Image</option>
+                <option value="moldure-image">Moldure Image</option>
+                <option value="busca-global">Busca Global</option>
+                <option value="geral">Site / Outro Projeto</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="platformInput">Plataforma</label>
+              <select id="platformInput" name="platform">
+                <option value="Windows">Windows (PC)</option>
+                <option value="Android">Android</option>
+                <option value="Web">Navegador (Web)</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sac-grid">
+            <div class="field">
+              <label for="versionInput">Versão do app (opcional)</label>
+              <input id="versionInput" name="app_version" type="text" maxlength="32" placeholder="Ex: 1.1.2" />
+            </div>
+
+            <div class="field">
+              <label for="contactInput">Seu contato para retorno (opcional)</label>
+              <input id="contactInput" name="contact" type="text" maxlength="160" placeholder="E-mail ou @instagram" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="titleInput">Resumo curto *</label>
+            <input id="titleInput" name="title" type="text" required minlength="3" maxlength="160" placeholder="Ex: Erro ao baixar link do TikTok ou Ideia de modo compacto" />
+          </div>
+
+          <div class="field">
+            <label for="messageInput">Detalhes *</label>
+            <textarea id="messageInput" name="message" required minlength="10" maxlength="4000" placeholder="Descreva o que aconteceu (se for bug, conte o passo a passo ou cole a mensagem de erro) ou explique sua recomendação..."></textarea>
+            <span class="field-hint">Mínimo 10 caracteres. Suas informações são enviadas com segurança apenas para o desenvolvedor.</span>
+          </div>
+
+          <button id="submitBtn" class="btn btn-primary" type="submit" style="width:100%;height:44px;">
+            Enviar para o SAC
+          </button>
+
+          <div id="formError" class="form-status is-error" hidden role="alert"></div>
+        </form>
+
+        <div id="successBox" class="success-box" hidden>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--web-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <h2>Mensagem recebida!</h2>
+          <p>Obrigado pelo feedback. Seu relato já foi salvo no painel do desenvolvedor e será analisado em breve.</p>
+          <div class="success-actions">
+            <button id="sendAnotherBtn" class="btn btn-primary" type="button" style="flex:0;">Enviar outra mensagem</button>
+            <a class="btn btn-secondary" href="./">Voltar para Projetos DEV-JM</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Projetos DEV-JM — Canal oficial de suporte e sugestões.</p>
+      <p><a href="./admin.html" style="color:var(--ink-muted);text-decoration:none;">Painel Admin</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://djwjcqxacljopphowbfk.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_mSvpSyjMSJF6qYm6iEWM1A_oNTC-exP";
+
+    // Theme sync
+    const savedTheme = localStorage.getItem("devjm-theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("devjm-theme", next);
+    });
+
+    let selectedKind = "bug";
+    const kindGroup = document.getElementById("kindGroup");
+    const projectEl = document.getElementById("projectSlug");
+    const platformEl = document.getElementById("platformInput");
+    const versionEl = document.getElementById("versionInput");
+    const contactEl = document.getElementById("contactInput");
+    const titleEl = document.getElementById("titleInput");
+    const messageEl = document.getElementById("messageInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const formError = document.getElementById("formError");
+    const sacForm = document.getElementById("sacForm");
+    const successBox = document.getElementById("successBox");
+    const prefillBanner = document.getElementById("prefillBanner");
+    const prefillText = document.getElementById("prefillText");
+
+    function setKind(kind) {
+      selectedKind = kind;
+      kindGroup.querySelectorAll(".kind-option").forEach((btn) => {
+        const active = btn.dataset.kind === kind;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    kindGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-kind]");
+      if (btn) setKind(btn.dataset.kind);
+    });
+
+    // Prefill from URL query params (used by YSP Desktop & YSP Android Settings buttons)
+    const params = new URLSearchParams(window.location.search);
+    const qApp = params.get("app");
+    const qPlatform = params.get("platform");
+    const qVersion = params.get("v");
+    const qKind = params.get("kind");
+
+    if (qKind && ["bug", "sugestao", "duvida", "elogio"].includes(qKind)) {
+      setKind(qKind);
+    }
+    if (qApp && Array.from(projectEl.options).some((o) => o.value === qApp)) {
+      projectEl.value = qApp;
+    }
+    if (qPlatform && Array.from(platformEl.options).some((o) => o.value === qPlatform)) {
+      platformEl.value = qPlatform;
+    } else if (qApp === "ysp-android") {
+      platformEl.value = "Android";
+    } else if (qApp === "ysp-desktop") {
+      platformEl.value = "Windows";
+    }
+    if (qVersion) {
+      versionEl.value = qVersion.slice(0, 32);
+    }
+    if (qApp || qVersion) {
+      prefillBanner.hidden = false;
+      prefillText.textContent = [projectEl.options[projectEl.selectedIndex]?.text, qVersion ? `v${qVersion}` : null]
+        .filter(Boolean)
+        .join(" · ");
+    }
+
+    projectEl.addEventListener("change", () => {
+      if (projectEl.value === "ysp-android") platformEl.value = "Android";
+      else if (projectEl.value === "ysp-desktop") platformEl.value = "Windows";
+      else if (["polaroid", "resize-image", "moldure-image"].includes(projectEl.value)) platformEl.value = "Web";
+    });
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.hidden = false;
+    }
+
+    sacForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formError.hidden = true;
+
+      const title = titleEl.value.trim();
+      const message = messageEl.value.trim();
+      if (title.length < 3) {
+        showError("Informe um resumo com pelo menos 3 caracteres.");
+        titleEl.focus();
+        return;
+      }
+      if (message.length < 10) {
+        showError("Descreva os detalhes com pelo menos 10 caracteres.");
+        messageEl.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        const payload = {
+          project_slug: projectEl.value,
+          kind: selectedKind,
+          platform: platformEl.value,
+          app_version: versionEl.value.trim() || null,
+          title,
+          message,
+          contact: contactEl.value.trim() || null,
+          status: "novo",
+        };
+
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/sac_tickets`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errText.slice(0, 140)}`);
+        }
+
+        sacForm.hidden = true;
+        prefillBanner.hidden = true;
+        successBox.hidden = false;
+      } catch (err) {
+        showError(`Não foi possível enviar agora (${err.message}). Tente novamente em instantes.`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar para o SAC";
+      }
+    });
+
+    document.getElementById("sendAnotherBtn").addEventListener("click", () => {
+      titleEl.value = "";
+      messageEl.value = "";
+      successBox.hidden = true;
+      sacForm.hidden = false;
+      titleEl.focus();
+    });
+  </script>
+</body>
+</html>

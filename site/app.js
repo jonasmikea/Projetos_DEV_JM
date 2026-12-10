@@ -5,6 +5,7 @@ const state = {
   search: "",
   sort: "featured",
   activeProject: null,
+  totalDownloads: null,
 };
 
 const els = {
@@ -191,10 +192,14 @@ function renderCatalog() {
   const projects = getFilteredProjects();
   const total = state.catalog ? state.catalog.projects.length : 0;
 
+  const dlPart =
+    typeof state.totalDownloads === "number" && state.totalDownloads > 0
+      ? ` · ${state.totalDownloads.toLocaleString("pt-BR")} downloads`
+      : "";
   els.catalogMeta.textContent =
-    projects.length === total
+    (projects.length === total
       ? `${total} ${total === 1 ? "projeto publicado" : "projetos publicados"}`
-      : `Exibindo ${projects.length} de ${total}`;
+      : `Exibindo ${projects.length} de ${total}`) + dlPart;
 
   if (projects.length === 0) {
     els.grid.innerHTML = "";
@@ -470,6 +475,31 @@ async function loadCatalog() {
   }
 }
 
+async function loadDownloadTotal() {
+  const cacheKey = "devjm_dl_total_v1";
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+    if (cached && Date.now() - cached.at < 300_000) {
+      state.totalDownloads = cached.total;
+      renderCatalog();
+      return;
+    }
+    const res = await fetch("https://api.github.com/repos/jonasmikea/Projetos_DEV_JM/releases?per_page=30");
+    if (!res.ok) return;
+    const releases = await res.json();
+    let total = 0;
+    for (const rel of releases) {
+      for (const a of rel.assets || []) total += Number(a.download_count || 0);
+    }
+    state.totalDownloads = total;
+    sessionStorage.setItem(cacheKey, JSON.stringify({ total, at: Date.now() }));
+    renderCatalog();
+  } catch {
+    // Discreet counter fails silently if offline or rate-limited
+  }
+}
+
 initTheme();
 bindEvents();
 loadCatalog();
+loadDownloadTotal();
