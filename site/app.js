@@ -1,3 +1,37 @@
+const SUPABASE_URL = "https://djwjcqxacljopphowbfk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mSvpSyjMSJF6qYm6iEWM1A_oNTC-exP";
+
+function trackDownloadEvent({ project_slug, platform, app_version, file_name, source = "site-loja" }) {
+  try {
+    void fetch(`${SUPABASE_URL}/rest/v1/download_events`, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        apikey: SUPABASE_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        project_slug: String(project_slug || "desconhecido").slice(0, 64),
+        platform: String(platform || "Outro").slice(0, 48),
+        app_version: String(app_version || "1.0.0").slice(0, 32),
+        file_name: String(file_name || "arquivo").slice(0, 160),
+        source,
+      }),
+    });
+  } catch {
+    // Never block or delay the actual file download
+  }
+}
+
+function inferDownloadPlatform(project, fileName) {
+  const lower = String(fileName || project.fileName || "").toLowerCase();
+  if (lower.endsWith(".apk")) return "Android (APK)";
+  if (lower.endsWith(".exe") && lower.includes("portable")) return "Windows (Portátil)";
+  if (lower.endsWith(".exe")) return "Windows (Instalador)";
+  return project.platform || "Outro";
+}
+
 const state = {
   catalog: null,
   type: "all",
@@ -252,7 +286,11 @@ function renderCatalog() {
             <p class="card-desc">${escapeHtml(project.description)}</p>
             <div class="card-specs">${specs}</div>
             <div class="card-actions">
-              <a class="btn btn-primary" href="${escapeHtml(href)}" ${actionAttrs}>
+              <a class="btn btn-primary" href="${escapeHtml(href)}" ${actionAttrs} ${
+                project.type === "download"
+                  ? `data-track-dl="${escapeHtml(project.slug)}" data-track-file="${escapeHtml(project.fileName || "")}"`
+                  : ""
+              }>
                 ${info.icon}
                 <span>${escapeHtml(info.cta)}</span>
               </a>
@@ -298,7 +336,7 @@ function openDrawer(slug) {
     els.drawerExtras.innerHTML = project.extraDownloads
       .map(
         (item) => `
-          <a class="extra-download-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+          <a class="extra-download-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-track-dl="${escapeHtml(project.slug)}" data-track-file="${escapeHtml(item.fileName || item.label)}">
             <span>${escapeHtml(item.label)}</span>
             <span class="extra-download-meta">${escapeHtml(item.fileSize || item.fileName || "Baixar")}</span>
           </a>
@@ -415,8 +453,51 @@ function bindEvents() {
   });
 
   els.grid.addEventListener("click", (e) => {
+    const dlLink = e.target.closest("[data-track-dl]");
+    if (dlLink && state.catalog) {
+      const proj = state.catalog.projects.find((p) => p.slug === dlLink.dataset.trackDl);
+      if (proj) {
+        const fname = dlLink.dataset.trackFile || proj.fileName || proj.slug;
+        trackDownloadEvent({
+          project_slug: proj.slug,
+          platform: inferDownloadPlatform(proj, fname),
+          app_version: proj.version,
+          file_name: fname,
+          source: "site-loja",
+        });
+      }
+      return;
+    }
     const trigger = e.target.closest("[data-open-drawer]");
     if (trigger) openDrawer(trigger.dataset.openDrawer);
+  });
+
+  els.drawerPrimaryBtn.addEventListener("click", () => {
+    const proj = state.activeProject;
+    if (proj && proj.type === "download") {
+      trackDownloadEvent({
+        project_slug: proj.slug,
+        platform: inferDownloadPlatform(proj, proj.fileName),
+        app_version: proj.version,
+        file_name: proj.fileName || proj.slug,
+        source: "site-loja",
+      });
+    }
+  });
+
+  els.drawerExtras.addEventListener("click", (e) => {
+    const dlLink = e.target.closest("[data-track-dl]");
+    const proj = state.activeProject;
+    if (dlLink && proj) {
+      const fname = dlLink.dataset.trackFile || proj.fileName || proj.slug;
+      trackDownloadEvent({
+        project_slug: proj.slug,
+        platform: inferDownloadPlatform(proj, fname),
+        app_version: proj.version,
+        file_name: fname,
+        source: "site-loja",
+      });
+    }
   });
 
   els.grid.addEventListener("keydown", (e) => {

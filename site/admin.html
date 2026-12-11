@@ -345,6 +345,69 @@
         </div>
       </section>
 
+      <!-- Download Events History (Exact Date & Time via Supabase) -->
+      <section class="admin-section">
+        <div class="section-top">
+          <div>
+            <h2>Histórico de Downloads (Data e Hora)</h2>
+            <p id="dlHistoryMeta" style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Carregando registros com data e hora...</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="dlPeriodFilter" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:0.86rem;">
+              <option value="all">Todo o período</option>
+              <option value="today">Hoje</option>
+              <option value="7d">Últimos 7 dias</option>
+              <option value="30d">Últimos 30 dias</option>
+            </select>
+            <select id="dlPlatformFilter" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:0.86rem;">
+              <option value="all">Todas as plataformas</option>
+              <option value="windows">Windows (PC)</option>
+              <option value="android">Android</option>
+            </select>
+            <select id="dlSourceFilter" style="height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-size:0.86rem;">
+              <option value="all">Todas as origens</option>
+              <option value="site-loja">Site Loja</option>
+              <option value="site-ysp">Site Oficial YSP</option>
+              <option value="auto-updater-pc">Auto-Updater PC</option>
+              <option value="auto-updater-android">Auto-Updater Android</option>
+            </select>
+            <button id="refreshHistoryBtn" class="btn btn-secondary" type="button">Atualizar histórico</button>
+          </div>
+        </div>
+
+        <div class="metrics-strip" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+          <div class="metric-cell">
+            <div class="metric-label">Downloads Hoje</div>
+            <div class="metric-val" id="mToday">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Últimos 7 dias</div>
+            <div class="metric-val" id="mWeek">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Eventos Registrados</div>
+            <div class="metric-val" id="mEventsTotal">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data e Hora</th>
+                <th>Arquivo</th>
+                <th>Plataforma</th>
+                <th>Versão</th>
+                <th>Origem</th>
+              </tr>
+            </thead>
+            <tbody id="dlHistoryTbody">
+              <tr><td colspan="5" style="color:var(--ink-muted);">Carregando histórico...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- SAC Tickets Section -->
       <section class="admin-section">
         <div class="section-top">
@@ -404,6 +467,13 @@
 
     let accessToken = sessionStorage.getItem("devjm_admin_token") || null;
     let allTickets = [];
+    let allDownloadEvents = [];
+
+    const dlPeriodFilter = document.getElementById("dlPeriodFilter");
+    const dlPlatformFilter = document.getElementById("dlPlatformFilter");
+    const dlSourceFilter = document.getElementById("dlSourceFilter");
+    const dlHistoryMeta = document.getElementById("dlHistoryMeta");
+    const dlHistoryTbody = document.getElementById("dlHistoryTbody");
 
     function esc(s) {
       return String(s ?? "")
@@ -413,16 +483,18 @@
         .replaceAll('"', "&quot;");
     }
 
-    function fmtDate(iso) {
+    function fmtDate(iso, withSeconds = false) {
       if (!iso) return "—";
       try {
-        return new Intl.DateTimeFormat("pt-BR", {
+        const opts = {
           day: "2-digit",
           month: "2-digit",
           year: "numeric",
           hour: "2-digit",
           minute: "2-digit",
-        }).format(new Date(iso));
+        };
+        if (withSeconds) opts.second = "2-digit";
+        return new Intl.DateTimeFormat("pt-BR", opts).format(new Date(iso));
       } catch {
         return iso;
       }
@@ -433,6 +505,7 @@
       dashboardView.hidden = false;
       logoutBtn.hidden = false;
       loadDownloads();
+      loadDownloadHistory();
       loadTickets();
     }
 
@@ -667,9 +740,96 @@
       }
     });
 
+    async function loadDownloadHistory() {
+      dlHistoryMeta.textContent = "Carregando histórico com data e hora...";
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/download_events?select=*&order=downloaded_at.desc&limit=500`, {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (res.status === 401 || res.status === 403) {
+          showLogin("Sessão expirada ou conta sem permissão de administrador.");
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allDownloadEvents = await res.json();
+        renderDownloadHistory();
+      } catch (err) {
+        dlHistoryMeta.textContent = `Erro ao carregar histórico: ${err.message}`;
+      }
+    }
+
+    function renderDownloadHistory() {
+      const now = Date.now();
+      const startOfToday = new Date();
+      startOfToday.setHours(0, 0, 0, 0);
+      const todayMs = startOfToday.getTime();
+      const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
+      const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+
+      const todayCount = allDownloadEvents.filter((e) => new Date(e.downloaded_at).getTime() >= todayMs).length;
+      const weekCount = allDownloadEvents.filter((e) => new Date(e.downloaded_at).getTime() >= sevenDaysAgo).length;
+
+      document.getElementById("mToday").textContent = todayCount.toLocaleString("pt-BR");
+      document.getElementById("mWeek").textContent = weekCount.toLocaleString("pt-BR");
+      document.getElementById("mEventsTotal").textContent = allDownloadEvents.length.toLocaleString("pt-BR");
+
+      const period = dlPeriodFilter.value;
+      const plat = dlPlatformFilter.value;
+      const src = dlSourceFilter.value;
+
+      const filtered = allDownloadEvents.filter((ev) => {
+        const ts = new Date(ev.downloaded_at).getTime();
+        if (period === "today" && ts < todayMs) return false;
+        if (period === "7d" && ts < sevenDaysAgo) return false;
+        if (period === "30d" && ts < thirtyDaysAgo) return false;
+        if (plat === "windows" && !String(ev.platform).toLowerCase().includes("windows")) return false;
+        if (plat === "android" && !String(ev.platform).toLowerCase().includes("android")) return false;
+        if (src !== "all" && ev.source !== src) return false;
+        return true;
+      });
+
+      dlHistoryMeta.textContent = `Exibindo ${filtered.length} de ${allDownloadEvents.length} download(s) com data e hora registrados`;
+
+      if (filtered.length === 0) {
+        dlHistoryTbody.innerHTML = `<tr><td colspan="5" style="color:var(--ink-muted);">Nenhum download registrado neste filtro ainda.</td></tr>`;
+        return;
+      }
+
+      const sourceLabels = {
+        "site-loja": "Site Loja",
+        "site-ysp": "Site Oficial YSP",
+        "auto-updater-pc": "Auto-Updater PC",
+        "auto-updater-android": "Auto-Updater Android",
+        outro: "Outro",
+      };
+
+      dlHistoryTbody.innerHTML = filtered
+        .map(
+          (ev) => `
+          <tr>
+            <td style="font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;">${esc(fmtDate(ev.downloaded_at, true))}</td>
+            <td><strong>${esc(ev.file_name)}</strong></td>
+            <td>${esc(ev.platform)}</td>
+            <td><code>v${esc(ev.app_version)}</code></td>
+            <td><span class="badge" style="background:var(--surface-muted);color:var(--ink);">${esc(sourceLabels[ev.source] || ev.source)}</span></td>
+          </tr>`
+        )
+        .join("");
+    }
+
     statusFilter.addEventListener("change", renderTickets);
     kindFilter.addEventListener("change", renderTickets);
-    document.getElementById("refreshDownloadsBtn").addEventListener("click", loadDownloads);
+    dlPeriodFilter.addEventListener("change", renderDownloadHistory);
+    dlPlatformFilter.addEventListener("change", renderDownloadHistory);
+    dlSourceFilter.addEventListener("change", renderDownloadHistory);
+    document.getElementById("refreshDownloadsBtn").addEventListener("click", () => {
+      loadDownloads();
+      loadDownloadHistory();
+    });
+    document.getElementById("refreshHistoryBtn").addEventListener("click", loadDownloadHistory);
     document.getElementById("refreshTicketsBtn").addEventListener("click", loadTickets);
 
     if (accessToken) showDashboard();

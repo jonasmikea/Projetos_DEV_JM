@@ -4,19 +4,19 @@
   "longDescription": "Aplicativo Android nativo (Kotlin + Jetpack Compose + AndroidX Media3) de download de vídeos e áudios com reprodutor integrado e detecção automática de novas versões com instalador nativo via FileProvider. Baseado em yt-dlp + FFmpeg + Aria2c, inclui busca direta no YouTube sem API Key, navegador embutido com detecção de mídia, downloads em segundo plano, Picture-in-Picture, player de áudio com controles na tela de bloqueio e biblioteca offline organizada.",
   "type": "download",
   "category": "Mídia",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "tags": ["android", "apk", "video", "audio", "player", "yt-dlp"],
   "icon": "tv",
   "platform": "Android 8.0+",
   "featured": true,
   "published": true,
-  "fileName": "YSP-Android-1.1.1.apk",
+  "fileName": "YSP-Android-1.1.2.apk",
   "fileSize": "182 MB",
-  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-android-v1.1.1/YSP-Android-1.1.1.apk",
+  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-android-v1.1.2/YSP-Android-1.1.2.apk",
   "siteUrl": "https://jonasmikea.github.io/PROJETO_YSP/",
   "sourceUrl": "https://github.com/jonasmikea/PROJETO_YSP_ANDROID",
   "instructions": [
-    "Toque em Baixar para fazer o download do APK v1.1.1 (182 MB) no seu celular Android.",
+    "Toque em Baixar para fazer o download do APK v1.1.2 (182 MB) no seu celular Android.",
     "Abra o arquivo baixado; se o Android pedir, permita 'Instalar apps desconhecidos' para concluir a instalação.",
     "A partir da v1.1.0, o YSP avisa e baixa novas versões diretamente dentro do aplicativo (requer Android 8.0+)."
   ]
