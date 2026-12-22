@@ -1,32 +1,32 @@
 {
   "name": "YSP — You Save Play (Windows)",
-  "description": "Versão para PC do YSP 100% Plug & Play (yt-dlp + FFmpeg já embutidos): baixe vídeos até 4K, áudios MP3/M4A/OPUS e playlists inteiras com navegador Chromium, player integrado e atualização automática.",
-  "longDescription": "Aplicativo Windows (Electron + React + TypeScript) do YSP — You Save Play 100% Plug & Play: já vem com yt-dlp (com suporte a TikTok/Instagram via curl_cffi) e FFmpeg embutidos, sem precisar instalar nada extra ou configurar PATH. Inclui sistema de detecção e instalação automática de novas versões, download de vídeos até 4K, extração de áudio com capa e metadados, download de playlists inteiras com seleção por faixa, navegador Chromium embutido com botão flutuante de captura, reprodutor integrado com Picture-in-Picture e atalhos de teclado. Disponível em versão Instalador e Portátil.",
+  "description": "Versão para PC do YSP 100% Plug & Play (yt-dlp + FFmpeg embutidos): baixe vídeos até 4K, áudios MP3/M4A/OPUS, playlists do YouTube e links do Spotify (músicas, álbuns e playlists) com player integrado e atualização automática.",
+  "longDescription": "Aplicativo Windows (Electron + React + TypeScript) do YSP — You Save Play 100% Plug & Play: já vem com yt-dlp (com suporte a TikTok/Instagram via curl_cffi) e FFmpeg embutidos, sem precisar instalar nada extra ou configurar PATH. Suporta links do Spotify (músicas, álbuns e playlists com casamento de áudio oficial de estúdio), download de vídeos até 4K, extração de áudio com capa e metadados, navegador Chromium embutido, reprodutor integrado com Picture-in-Picture e atualização automática. Disponível em versão Instalador e Portátil.",
   "type": "download",
   "category": "Mídia",
-  "version": "1.2.0",
-  "tags": ["windows", "exe", "desktop", "video", "audio", "yt-dlp", "ffmpeg", "plug-and-play", "player"],
+  "version": "1.2.1",
+  "tags": ["windows", "exe", "desktop", "video", "audio", "spotify", "yt-dlp", "ffmpeg", "plug-and-play", "player"],
   "icon": "tv",
   "platform": "Windows 10/11 (x64)",
   "featured": true,
   "published": true,
-  "fileName": "YSP-Setup-1.2.0.exe",
-  "fileSize": "128.2 MB",
-  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.2.0/YSP-Setup-1.2.0.exe",
+  "fileName": "YSP-Setup-1.2.1.exe",
+  "fileSize": "128.3 MB",
+  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.2.1/YSP-Setup-1.2.1.exe",
   "extraDownloads": [
     {
       "label": "Versão Portátil (sem precisar instalar)",
-      "fileName": "YSP-Portable-1.2.0.exe",
+      "fileName": "YSP-Portable-1.2.1.exe",
       "fileSize": "128.0 MB",
-      "url": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.2.0/YSP-Portable-1.2.0.exe"
+      "url": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-desktop-v1.2.1/YSP-Portable-1.2.1.exe"
     }
   ],
   "siteUrl": "https://jonasmikea.github.io/PROJETO_YSP/",
   "sourceUrl": "https://github.com/jonasmikea/PROJETO_YSP",
   "instructions": [
-    "Clique em Baixar para baixar o instalador Windows (YSP-Setup-1.2.0.exe, 128,2 MB) ou escolha a versão portátil logo acima.",
+    "Clique em Baixar para baixar o instalador Windows (YSP-Setup-1.2.1.exe, 128,3 MB) ou escolha a versão portátil logo acima.",
     "Execute o arquivo baixado (caso o Windows SmartScreen avise, clique em 'Mais informações' → 'Executar assim mesmo').",
-    "100% Plug & Play: o yt-dlp e o FFmpeg já vêm embutidos no app — basta abrir e baixar.",
+    "100% Plug & Play: o yt-dlp e o FFmpeg já vêm embutidos no app — basta abrir e colar links do YouTube, Spotify, Instagram, TikTok e +1.000 sites.",
     "O app verifica e instala atualizações futuras automaticamente — você também pode checar em Configurações."
   ]
 }
