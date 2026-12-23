@@ -24,6 +24,10 @@ desktop.ini
 .impeccable/
 
 # Pastas locais mantidas fora do Git (binários grandes / projetos com repo próprio)
+.secrets/
 ysp-2.0/
 projetos/ysp-2.0/
+projetos/JMTV/
+projetos/PosterPrintJM/
+projetos/posterprintjm_mobile/
 videos/
