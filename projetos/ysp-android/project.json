@@ -4,21 +4,21 @@
   "longDescription": "Aplicativo Android nativo (Kotlin + Jetpack Compose + AndroidX Media3) de download de vídeos e áudios com reprodutor integrado, suporte a links do Spotify (músicas, álbuns e playlists com casamento de áudio oficial de estúdio), acesso às músicas locais já salvas no celular (via MediaStore com busca, filtros, Tocar tudo/Aleatório e suporte a playlists) e detecção automática de novas versões com instalador nativo via FileProvider. Baseado em yt-dlp + FFmpeg + Aria2c, inclui busca direta no YouTube sem API Key, navegador embutido com detecção de mídia, downloads em segundo plano, Picture-in-Picture e biblioteca offline organizada.",
   "type": "download",
   "category": "Mídia",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "tags": ["android", "apk", "video", "audio", "spotify", "musicas", "player", "yt-dlp"],
   "icon": "tv",
   "platform": "Android 8.0+",
   "featured": true,
   "published": true,
-  "fileName": "YSP-Android-1.2.1.apk",
+  "fileName": "YSP-Android-1.2.2.apk",
   "fileSize": "182.1 MB",
-  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-android-v1.2.1/YSP-Android-1.2.1.apk",
+  "downloadUrl": "https://github.com/jonasmikea/Projetos_DEV_JM/releases/download/ysp-android-v1.2.2/YSP-Android-1.2.2.apk",
   "siteUrl": "https://jonasmikea.github.io/PROJETO_YSP/",
   "sourceUrl": "https://github.com/jonasmikea/PROJETO_YSP_ANDROID",
   "instructions": [
-    "Toque em Baixar para fazer o download do APK v1.2.1 (182,1 MB) no seu celular Android.",
+    "Toque em Baixar para fazer o download do APK v1.2.2 (182,1 MB) no seu celular Android.",
     "Abra o arquivo baixado; se o Android pedir, permita 'Instalar apps desconhecidos' para concluir a instalação.",
-    "Cole links do YouTube, Spotify (música, álbum ou playlist), Instagram, TikTok e +1.000 sites ou abra Biblioteca → Áudios para ouvir as músicas já salvas no seu celular.",
-    "O YSP avisa e baixa novas versões diretamente dentro do aplicativo (requer Android 8.0+)."
+    "Playlists baixam continuamente em segundo plano mesmo com a tela bloqueada (em celulares Samsung/Xiaomi, toque em 'Liberar' na aba Downloads para remover a economia de bateria).",
+    "SHA-256 oficial do APK: a5548dac7320a089558cbd664e84adcdd8d65b67baa2ef825eeb36b93095f8b5."
   ]
 }

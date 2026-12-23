@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAC — Sugestões e Relato de Bugs | Projetos DEV-JM</title>
   <meta name="description" content="Envie recomendações, sugestões de novos recursos ou relate bugs e erros nos apps do ecossistema Projetos DEV-JM (YSP Windows, YSP Android e web apps)." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://djwjcqxacljopphowbfk.supabase.co;" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -266,6 +268,12 @@
             <span class="field-hint">Mínimo 10 caracteres. Suas informações são enviadas com segurança apenas para o desenvolvedor.</span>
           </div>
 
+          <!-- Anti-spam honeypot field (invisible to humans) -->
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="websiteHp">Website</label>
+            <input id="websiteHp" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <button id="submitBtn" class="btn btn-primary" type="submit" style="width:100%;height:44px;">
             Enviar para o SAC
           </button>
@@ -292,7 +300,6 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>Projetos DEV-JM — Canal oficial de suporte e sugestões.</p>
-      <p><a href="./admin.html" style="color:var(--ink-muted);text-decoration:none;">Painel Admin</a></p>
     </div>
   </footer>
 
@@ -380,9 +387,32 @@
       formError.hidden = false;
     }
 
+    const pageLoadedAt = Date.now();
+    const COOLDOWN_MS = 30_000;
+
     sacForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       formError.hidden = true;
+
+      // Anti-spam honeypot + minimum fill time + client cooldown
+      const hpVal = document.getElementById("websiteHp")?.value?.trim();
+      if (hpVal) {
+        sessionStorage.setItem("devjm_sac_last_sent", String(Date.now()));
+        sacForm.hidden = true;
+        prefillBanner.hidden = true;
+        successBox.hidden = false;
+        return;
+      }
+      if (Date.now() - pageLoadedAt < 2500) {
+        showError("Aguarde alguns segundos antes de enviar.");
+        return;
+      }
+      const lastSentAt = Number(sessionStorage.getItem("devjm_sac_last_sent") || 0);
+      if (lastSentAt && Date.now() - lastSentAt < COOLDOWN_MS) {
+        const waitSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastSentAt)) / 1000);
+        showError(`Aguarde ${waitSec}s antes de enviar outro chamado.`);
+        return;
+      }
 
       const title = titleEl.value.trim();
       const message = messageEl.value.trim();
@@ -427,6 +457,7 @@
           throw new Error(`HTTP ${res.status}: ${errText.slice(0, 140)}`);
         }
 
+        sessionStorage.setItem("devjm_sac_last_sent", String(Date.now()));
         sacForm.hidden = true;
         prefillBanner.hidden = true;
         successBox.hidden = false;
