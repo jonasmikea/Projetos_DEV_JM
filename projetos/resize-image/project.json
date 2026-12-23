@@ -9,7 +9,7 @@
   "icon": "image",
   "platform": "Navegador",
   "featured": true,
-  "published": true,
+  "published": false,
   "entry": "index.html",
   "instructions": [
     "Clique em Abrir App para iniciar no navegador.",

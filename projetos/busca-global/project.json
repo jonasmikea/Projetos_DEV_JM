@@ -9,7 +9,7 @@
   "icon": "search",
   "platform": "Windows / Python",
   "featured": false,
-  "published": true,
+  "published": false,
   "downloadFile": "download/busca-global.py",
   "downloadUrl": "",
   "instructions": [

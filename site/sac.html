@@ -224,13 +224,12 @@
             <div class="field">
               <label for="projectSlug">Projeto</label>
               <select id="projectSlug" name="project_slug">
-                <option value="ysp-desktop">YSP — Windows (PC)</option>
                 <option value="ysp-android">YSP — Android (APK)</option>
-                <option value="polaroid">Polaroid &amp; 3×4 Studio</option>
-                <option value="resize-image">Resize Image</option>
-                <option value="moldure-image">Moldure Image</option>
-                <option value="busca-global">Busca Global</option>
-                <option value="geral">Site / Outro Projeto</option>
+                <option value="ysp-desktop">YSP — Windows (PC)</option>
+                <option value="JMTV">JMTV (Android / TV Box)</option>
+                <option value="PosterPrintJM">PosterPrintJM (Windows)</option>
+                <option value="posterprintjm_mobile">PosterPrintJM Mobile (Android)</option>
+                <option value="geral">Encomenda / Site / Outro Projeto</option>
               </select>
             </div>
 
@@ -307,10 +306,9 @@
     const SUPABASE_URL = "https://djwjcqxacljopphowbfk.supabase.co";
     const SUPABASE_KEY = "sb_publishable_mSvpSyjMSJF6qYm6iEWM1A_oNTC-exP";
 
-    // Theme sync
+    // Theme sync (escuro por padrão)
     const savedTheme = localStorage.getItem("devjm-theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
@@ -352,9 +350,14 @@
     const qPlatform = params.get("platform");
     const qVersion = params.get("v");
     const qKind = params.get("kind");
+    const qAssunto = params.get("assunto");
 
     if (qKind && ["bug", "sugestao", "duvida", "elogio"].includes(qKind)) {
       setKind(qKind);
+    }
+    if (qAssunto === "encomenda") {
+      titleEl.value = "Encomenda de projeto: ";
+      platformEl.value = "Outro";
     }
     if (qApp && Array.from(projectEl.options).some((o) => o.value === qApp)) {
       projectEl.value = qApp;

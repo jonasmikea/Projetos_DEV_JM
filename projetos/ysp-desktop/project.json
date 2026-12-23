@@ -9,6 +9,7 @@
   "icon": "tv",
   "platform": "Windows 10/11 (x64)",
   "featured": true,
+  "order": 2,
   "published": true,
   "fileName": "YSP-Setup-1.2.2.exe",
   "fileSize": "128.3 MB",

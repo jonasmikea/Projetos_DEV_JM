@@ -1,0 +1,88 @@
+[
+  {
+    "slug": "JMTV",
+    "name": "JMTV",
+    "description": "Player IPTV gratuito e 100% em português para Android TV, Google TV, Fire TV, TV Box e Android.",
+    "longDescription": "Aplicativo Android / Android TV (Kotlin + Jetpack Compose + Media3) para reprodução de listas IPTV (Xtream Codes, M3U e Portal Stalker) com guia de TV (EPG), catch-up, gravação, catálogo enriquecido (TMDB, OMDb e MDBList), busca dedicada de legendas em Português (BR), perfis, controle remoto pelo celular e atualização automática.",
+    "type": "download",
+    "category": "Mídia",
+    "version": "1.0.4",
+    "tags": ["android", "android-tv", "iptv", "player", "apk", "media3"],
+    "icon": "tv",
+    "platform": "Android / Android TV 7.0+",
+    "featured": true,
+    "order": 3,
+    "published": true,
+    "cover": "covers/JMTV.png",
+    "fileName": "JMTV.apk",
+    "demoUrl": "https://jonasmikea.github.io/JMTV/",
+    "siteUrl": "https://jonasmikea.github.io/JMTV/",
+    "downloadUrl": "https://github.com/jonasmikea/JMTV/releases/latest/download/JMTV.apk",
+    "sourceUrl": "https://github.com/jonasmikea/JMTV",
+    "instructions": [
+      "Na TV Box, Fire TV ou Android TV: abra o app Downloader, digite o código 6465510 (ou aftv.news/6465510) e aperte Go.",
+      "No celular ou tablet Android: baixe o arquivo JMTV.apk na página oficial e autorize a instalação de apps desconhecidos se solicitado.",
+      "Abra o JMTV e adicione sua própria lista IPTV (Xtream Codes, M3U ou Portal Stalker)."
+    ]
+  },
+  {
+    "slug": "PosterPrintJM",
+    "name": "PosterPrintJM",
+    "description": "Programa desktop leve para Windows que redimensiona qualquer imagem e divide em PDF multipáginas pronto para imprimir e montar como pôster.",
+    "longDescription": "Aplicativo desktop offline para Windows (Python + CustomTkinter + Pillow + ReportLab) com instalador oficial Windows e versão portátil. Permite redimensionar imagens por medidas exatas (cm ou m, ex.: 1,00 x 1,80 m) ou por quantidade de folhas (ex.: 4 x 5 folhas), escolher papel (A4, A3, Carta, Ofício) e orientação (vertical/horizontal), configurar margem e aba de sobreposição, visualizar a grade de corte em tempo real com alerta de DPI e exportar PDF pronto para imprimir com marcas de corte, numeração das folhas e mapa de montagem. Inclui atualização automática via GitHub Releases.",
+    "type": "download",
+    "category": "Utilitários",
+    "version": "1.2.0",
+    "tags": ["windows", "exe", "instalador", "desktop", "poster", "pdf", "impressao", "imagens"],
+    "icon": "image",
+    "platform": "Windows 10/11 (x64)",
+    "featured": false,
+    "order": 4,
+    "published": true,
+    "cover": "covers/PosterPrintJM.png",
+    "fileName": "PosterPrintJM-Setup.exe",
+    "downloadUrl": "https://github.com/jonasmikea/PosterPrintJM/releases/latest/download/PosterPrintJM-Setup.exe",
+    "extraDownloads": [
+      {
+        "label": "Versão Portátil (sem precisar instalar)",
+        "fileName": "PosterPrintJM.exe",
+        "url": "https://github.com/jonasmikea/PosterPrintJM/releases/latest/download/PosterPrintJM.exe"
+      }
+    ],
+    "siteUrl": "https://jonasmikea.github.io/PosterPrintJM/",
+    "demoUrl": "https://jonasmikea.github.io/PosterPrintJM/",
+    "sourceUrl": "https://github.com/jonasmikea/PosterPrintJM",
+    "instructions": [
+      "Baixe o instalador PosterPrintJM-Setup.exe (ou a versão portátil PosterPrintJM.exe) na página oficial.",
+      "Execute o instalador para criar atalhos no Menu Iniciar e na Área de Trabalho (não exige privilégios de administrador).",
+      "Selecione a imagem, defina o tamanho em cm/m ou quantidade de folhas e clique em 'Gerar PDF do Pôster'.",
+      "Imprima o PDF em 'Tamanho Real / Escala 100%'. O PosterPrintJM verifica e instala atualizações automaticamente."
+    ]
+  },
+  {
+    "slug": "posterprintjm_mobile",
+    "name": "PosterPrintJM Mobile (Android)",
+    "description": "Versão Android do PosterPrintJM: redimensione imagens em cm, metros ou quantidade de folhas e gere PDFs prontos para imprimir como pôster.",
+    "longDescription": "Aplicativo Android nativo (Kotlin + Jetpack Compose) do PosterPrintJM. Permite escolher qualquer imagem da galeria, definir o tamanho em centímetros, metros (ex.: 1,00 x 1,80 m) ou folhas (ex.: 4 x 5 folhas), configurar papel (A4, A3, Carta, Ofício) e orientação (vertical/horizontal), margem, aba de sobreposição, marcas de corte, numeração das folhas e mapa de montagem, gerando o PDF diretamente no celular pronto para imprimir ou compartilhar. Inclui atualização automática via GitHub Releases.",
+    "type": "download",
+    "category": "Utilitários",
+    "version": "1.0.0",
+    "tags": ["android", "apk", "poster", "pdf", "impressao", "imagens", "mobile"],
+    "icon": "smartphone",
+    "platform": "Android 7.0+",
+    "featured": false,
+    "order": 5,
+    "published": true,
+    "cover": "covers/posterprintjm_mobile.png",
+    "fileName": "PosterPrintJM.apk",
+    "downloadUrl": "https://github.com/jonasmikea/posterprintjm_mobile/releases/latest/download/PosterPrintJM.apk",
+    "siteUrl": "https://jonasmikea.github.io/PosterPrintJM/",
+    "sourceUrl": "https://github.com/jonasmikea/posterprintjm_mobile",
+    "instructions": [
+      "Baixe o arquivo PosterPrintJM.apk no seu celular ou tablet Android.",
+      "Abra o arquivo baixado e autorize a instalação de apps desconhecidos se solicitado.",
+      "Escolha uma imagem da galeria, defina as medidas ou quantidade de folhas e toque em 'Gerar PDF do Pôster'.",
+      "O aplicativo verifica e baixa atualizações futuras automaticamente."
+    ]
+  }
+]

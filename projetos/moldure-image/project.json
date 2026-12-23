@@ -9,7 +9,7 @@
   "icon": "frame",
   "platform": "Navegador",
   "featured": false,
-  "published": true,
+  "published": false,
   "entry": "index.html",
   "instructions": [
     "Abra o app e escolha uma imagem do seu computador.",

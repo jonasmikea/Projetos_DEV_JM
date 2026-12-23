@@ -299,6 +299,7 @@ export function buildAll() {
           meta.platform ||
           (type === "web" ? "Navegador" : type === "download" ? "Windows / Local" : "Web Externa"),
         featured: Boolean(meta.featured),
+        order: Number.isFinite(Number(meta.order)) ? Number(meta.order) : 999,
         cover,
         url: actionUrl,
         isExternalAction,
@@ -309,7 +310,7 @@ export function buildAll() {
         extraDownloads,
         instructions,
         updatedAt: meta.updatedAt || getLatestMtimeIso(projectDir),
-        siteUrl: meta.siteUrl || null,
+        siteUrl: meta.siteUrl || meta.demoUrl || null,
         sourceUrl:
           meta.sourceUrl === null
             ? null
@@ -318,8 +319,66 @@ export function buildAll() {
     }
   }
 
-  // Ordenação: destaques primeiro, depois alfabético
+  // 2b. Mescla projetos de repositórios próprios listados em site/external-projects.json (para CI / GitHub Actions)
+  const externalManifestPath = path.join(SITE_DIR, "external-projects.json");
+  if (fs.existsSync(externalManifestPath)) {
+    const existingSlugs = new Set(projects.map((p) => p.slug.toLowerCase()));
+    const externalList = JSON.parse(fs.readFileSync(externalManifestPath, "utf8"));
+    for (const meta of Array.isArray(externalList) ? externalList : []) {
+      if (!meta || !meta.slug || meta.published === false) continue;
+      if (existingSlugs.has(String(meta.slug).toLowerCase())) continue;
+      const slug = String(meta.slug);
+      const type = ["web", "download", "external"].includes(meta.type) ? meta.type : "download";
+      const actionUrl = meta.downloadUrl || meta.externalUrl || meta.siteUrl || "#";
+      const fileName = meta.fileName || null;
+      const fileExt = fileName ? path.extname(fileName).toLowerCase() : null;
+      const tags = Array.isArray(meta.tags) ? meta.tags.map((t) => String(t).trim()).filter(Boolean) : [];
+      const instructions = Array.isArray(meta.instructions)
+        ? meta.instructions.map((s) => String(s).trim()).filter(Boolean)
+        : [];
+      const extraDownloads = Array.isArray(meta.extraDownloads)
+        ? meta.extraDownloads
+            .filter((item) => item && item.url)
+            .map((item) => ({
+              label: String(item.label || item.fileName || "Download alternativo"),
+              fileName: item.fileName ? String(item.fileName) : null,
+              fileSize: item.fileSize ? String(item.fileSize) : null,
+              url: String(item.url),
+            }))
+        : [];
+      projects.push({
+        slug,
+        name: meta.name || slug,
+        description: meta.description || "Projeto do ecossistema Projetos DEV-JM.",
+        longDescription: meta.longDescription || meta.description || "",
+        type,
+        category: meta.category || "Utilidades",
+        version: meta.version || "1.0.0",
+        tags,
+        icon: meta.icon || "download",
+        platform: meta.platform || "App",
+        featured: Boolean(meta.featured),
+        order: Number.isFinite(Number(meta.order)) ? Number(meta.order) : 999,
+        cover: meta.cover || null,
+        url: actionUrl,
+        isExternalAction: true,
+        fileName,
+        fileExt,
+        fileSizeBytes: null,
+        fileSizeLabel: meta.fileSize || null,
+        extraDownloads,
+        instructions,
+        updatedAt: meta.updatedAt || new Date().toISOString(),
+        siteUrl: meta.siteUrl || meta.demoUrl || null,
+        sourceUrl: meta.sourceUrl || null,
+      });
+      console.log(`  [externo]  ${meta.name || slug} -> ${fileName || actionUrl}`);
+    }
+  }
+
+  // Ordenação: campo order explícito primeiro, depois destaques, depois alfabético
   projects.sort((a, b) => {
+    if (a.order !== b.order) return a.order - b.order;
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
     return a.name.localeCompare(b.name, "pt-BR");
   });

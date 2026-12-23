@@ -9,7 +9,7 @@
   "icon": "frame",
   "platform": "Navegador",
   "featured": true,
-  "published": true,
+  "published": false,
   "entry": "index.html",
   "instructions": [
     "Clique em Abrir App para iniciar o Polaroid & 3×4 Studio no navegador.",
