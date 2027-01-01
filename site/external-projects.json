@@ -6,7 +6,7 @@
     "longDescription": "Web App instalável (PWA) do ecossistema YSP — You Save Play otimizado para Safari no iPhone (iOS) com Safe Areas, ícone na Tela de Início, Reprodutor Completo + Mini-Player persistente com controles na Tela Bloqueada (Media Session API), Picture-in-Picture, Biblioteca Offline com playlists personalizadas e salvamento duplo automático (no app e no smartphone), além de busca no YouTube sem API Key, streaming pré-download e suporte a YouTube, YT Music, Spotify, TikTok, Instagram e +1.000 sites.",
     "type": "external",
     "category": "Mídia",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "tags": ["ios", "iphone", "pwa", "web", "spotify", "video", "audio", "yt-dlp"],
     "icon": "smartphone",
     "platform": "iOS (Safari PWA) · Web",
